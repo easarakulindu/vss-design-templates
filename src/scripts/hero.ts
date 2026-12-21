@@ -97,7 +97,7 @@ if (html.classList.contains('story-on')) {
     if (p > 0.02) finish();
     if (next && t > 0 && t < 1) paint(swap, next, (t / 0.55) * 1.05, clamp((t - 0.45) / 0.33));
     else swap.getContext('2d')!.clearRect(0, 0, swap.width, swap.height);
-    cheer.style.opacity = String(clamp((t - 0.8) / 0.2));
+    cheer.style.opacity = String(clamp((t - 0.78) / 0.1)); // sharp well before the sweep ends
     for (const [el, o] of [[work, 1 - t / 0.3], [news, (t - 0.7) / 0.25]] as const) {
       el.style.opacity = String(clamp(o));
       el.style.visibility = o > 0 ? 'visible' : 'hidden';

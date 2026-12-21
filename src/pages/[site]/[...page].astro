@@ -3,43 +3,29 @@ import Base from '../../layouts/Base.astro';
 import DemoFoot from '../../components/DemoFoot.astro';
 import { r } from '../../data/restaurant.js';
 import standard from '../../styles/standard.css?url';
-import premium from '../../styles/premium.css?url';
 
 const PAGES = [['', 'Home'], ['menu', 'Menu'], ['about', 'About'], ['gallery', 'Gallery'], ['booking', 'Booking'], ['contact', 'Contact']];
 export function getStaticPaths() {
-  return ['restaurant-standard', 'restaurant-premium'].flatMap((site) =>
+  return ['restaurant-standard'].flatMap((site) =>
     ['', 'menu', 'about', 'gallery', 'booking', 'contact'].map((page) => ({ params: { site, page: page || undefined } })));
 }
 const { site: slug, page = '' } = Astro.params;
-const pro = slug === 'restaurant-premium';
 const root = `/${slug}`;
 const href = (p) => (p ? `${root}/${p}` : root);
 const label = PAGES.find(([p]) => p === page)[1];
-const fonts = pro
-  ? 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500&display=swap'
-  : 'https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla:wght@400;500&display=swap';
+const fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla:wght@400;500&display=swap';
 const home = page === '';
 ---
-<Base title={`${label}: ${r.name} (${pro ? 'premium' : 'standard'} demo)`} description={r.line} fonts={fonts}>
-  <link rel="stylesheet" href={pro ? premium : standard} />
-  <header class={pro ? 'nav' : ''}>
+<Base title={`${label}: ${r.name} (standard demo)`} description={r.line} fonts={fonts}>
+  <link rel="stylesheet" href={standard} />
+  <header>
     <div class="container nav">
       <a class="wordmark" href={root}>{r.name}</a>
       <nav aria-label="Main"><ul>{PAGES.slice(1).map(([p, n]) => <li><a href={href(p)} aria-current={p === page ? 'page' : undefined}>{n}</a></li>)}</ul></nav>
     </div>
   </header>
   <main id="main">
-    {home && pro && (
-      <div class="hero">
-        <img class="cover" src="/photos/oven.jpg" alt={r.photos[0][1]} fetchpriority="high" />
-        <div class="container">
-          <h1><span class="line"><span>Dinner from</span></span> <span class="line"><span>a wood fire</span></span></h1>
-          <p class="lead">{r.line}</p>
-          <a class="btn" href={href('booking')}>Book a table</a>
-        </div>
-      </div>
-    )}
-    {home && !pro && (
+    {home && (
       <div class="container hero">
         <div><h1>{r.headline}</h1><p class="lead">{r.line}</p><a class="btn" href={href('booking')}>Book a table</a></div>
         <figure><img class="cover" src="/photos/oven.jpg" alt={r.photos[0][1]} fetchpriority="high" /></figure>
@@ -50,10 +36,9 @@ const home = page === '';
     {(home || page === 'menu') && (
       <section>
         <div class="container">
-          {home && <h2>{pro ? 'From the fire' : 'Popular plates'}</h2>}
-          {pro && !home && <div class="tabs" role="group" aria-label="Filter the menu">{['All', 'Start', 'Main', 'Sweet'].map((k, i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}</div>}
-          <ul class={pro ? 'dishes' : 'menu'}>
-            {r.menu.slice(0, home ? 4 : undefined).map(([n, d, p], i) => <li data-rise data-item={r.kinds[i]}><h3>{n}</h3>{pro ? <><span class="num">{p}</span><p>{d}</p></> : <><p>{d}</p><p class="num">{p}</p></>}</li>)}
+          {home && <h2>Popular plates</h2>}
+          <ul class="menu">
+            {r.menu.slice(0, home ? 4 : undefined).map(([n, d, p], i) => <li data-rise data-item={r.kinds[i]}><h3>{n}</h3><p>{d}</p><p class="num">{p}</p></li>)}
           </ul>
           {home && <p class="actions"><a href={href('menu')}>See the full menu</a></p>}
         </div>
@@ -84,24 +69,18 @@ const home = page === '';
     {(page === 'booking' || page === 'contact') && (
       <section><div class="container split">
         <div>
-          {page === 'booking' && !pro && (
+          {page === 'booking' && (
             <>
               <p class="lead">Message or call us to reserve a table.</p>
               <p class="actions"><a class="btn" href="#main" data-demo="WhatsApp would open here with a booking message.">Book on WhatsApp</a><a href="#main" data-demo="This would call the restaurant.">Call {r.phone}</a></p>
             </>
           )}
-          {(page === 'contact' || pro) && (
+          {page === 'contact' && (
             <form class="form" data-demo="Demo only: nothing was sent.">
               <label>Name<input name="name" autocomplete="name" required /></label>
               <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
-              {page === 'booking' ? (
-                <>
-                  <label>Date<input name="date" type="date" required /></label>
-                  <label>Time<input name="time" type="time" required /></label>
-                  <label>Guests<select name="guests">{[1, 2, 3, 4, 5, 6].map((n) => <option>{n}</option>)}</select></label>
-                </>
-              ) : <label>Message<textarea name="message" rows="4" required></textarea></label>}
-              <button class="btn" type="submit">{page === 'booking' ? 'Request table' : 'Send message'}</button>
+              <label>Message<textarea name="message" rows="4" required></textarea></label>
+              <button class="btn" type="submit">Send message</button>
             </form>
           )}
           <p class="actions" role="status" data-status></p>
@@ -115,12 +94,6 @@ const home = page === '';
       </div></section>
     )}
 
-    {home && pro && (
-      <section class="band"><div class="container">
-        <h2>From our guests</h2><p>Sample quotes, to be replaced with real ones.</p>
-        <div class="quotes">{r.quotes.map((q) => <blockquote data-rise>{q}</blockquote>)}</div>
-      </div></section>
-    )}
   </main>
   <DemoFoot name={r.name} credits={r.credits} />
   <script>

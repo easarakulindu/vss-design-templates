@@ -3,7 +3,7 @@ import { GlassLayer } from '../liquid-glass/glass-layer';
 import { GlassLens } from '../liquid-glass/glass-lens';
 
 // The floating menu in clear liquid glass. A glass lens slides to the link you point at.
-export default function Dock({ name, root, pages, page }: { name: string; root: string; pages: string[][]; page: string }) {
+export default function Dock({ name, root, pages, page, dark }: { name: string; root: string; pages: string[][]; page: string; dark: string }) {
   const [over, setOver] = useState<string | null>(null);
   const at = over ?? (page || null);
   const items = pages.slice(1);
@@ -13,7 +13,7 @@ export default function Dock({ name, root, pages, page }: { name: string; root: 
   useEffect(() => {
     const check = () => {
       const r = bar.current!.getBoundingClientRect(), y = r.top + r.height / 2;
-      setOnDark([...document.querySelectorAll('.story-claim, .ins-pro .foot, .bento li:first-child, .bento li:last-child')].some((el) => {
+      setOnDark([...document.querySelectorAll(dark)].some((el) => {
         const b = el.getBoundingClientRect();
         return b.top < y && b.bottom > y && b.width > r.width * 0.5;
       }));
@@ -21,7 +21,7 @@ export default function Dock({ name, root, pages, page }: { name: string; root: 
     check();
     addEventListener('scroll', check, { passive: true });
     return () => removeEventListener('scroll', check);
-  }, []);
+  }, [dark]);
   return (
     <header ref={bar} className={onDark ? 'dock dock--dark glass-scope' : 'dock glass-scope'} data-glass-host="">
       <GlassLayer material="clear" tint={0.12} blur={1.5} swell={false} />

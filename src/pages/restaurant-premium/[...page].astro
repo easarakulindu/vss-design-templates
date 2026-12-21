@@ -1,0 +1,8 @@
+---
+import RestaurantPremium from '../../components/RestaurantPremium.astro';
+import { RESTAURANT_PAGES } from '../../data/pages.js';
+export function getStaticPaths() {
+  return RESTAURANT_PAGES.map(([p]) => ({ params: { page: p || undefined } }));
+}
+---
+<RestaurantPremium page={Astro.params.page} />

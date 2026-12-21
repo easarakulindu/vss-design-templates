@@ -24,7 +24,7 @@ const credits = [...b.credits,
 ---
 <Base title={`${label}: ${b.name} (premium demo)`} description={b.line} fonts={fonts}>
   <div class="ins-pro">
-    <Dock client:load name={b.name} root={root} pages={PAGES} page={page} />
+    <Dock client:load name={b.name} root={root} pages={PAGES} page={page} dark=".story-claim, .ins-pro .foot, .bento li:first-child, .bento li:last-child" />
     <main id="main">
       {home && (
         <>

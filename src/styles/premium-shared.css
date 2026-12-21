@@ -1,0 +1,27 @@
+/* Liquid glass pieces of the insurance premium demo: menu, picker, fill-me-in slots. */
+/* floating menu: clear glass; the CSS look is only the fallback before it draws */
+.dock { position: sticky; top: var(--space-md); z-index: var(--z-sticky-nav); isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-xl); width: min(100% - 2 * var(--space-md), 62rem); margin: var(--space-md) auto 0; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border-radius: 2rem; }
+.dock:not([data-glass-ready]) { border: 1px solid var(--color-rule); background: color-mix(in oklab, var(--color-cream) 80%, transparent); backdrop-filter: blur(10px); }
+.dock > .wordmark, .dock > .menu { position: relative; z-index: 1; }
+.dock .wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.dock--dark { --color-ink: var(--color-cream); --color-tint: oklch(96% 0.025 110 / 0.2); color: var(--color-cream); }
+.dock { transition: color var(--dur-short); }
+.menu__glass, .menu ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.menu__item { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: var(--space-md); border-radius: var(--radius-pill); white-space: nowrap; }
+.menu__glass { position: relative; isolation: isolate; color: var(--color-ink); }
+.menu__glass .menu__item { position: relative; }
+.menu__on { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--color-tint); }
+[data-glass-moving] .menu__on { opacity: 0; }
+.menu__label { position: relative; z-index: 2; }
+.menu nav { position: absolute; inset: 0; z-index: 3; }
+.menu ul { margin: 0; padding: 0; list-style: none; }
+.menu a { color: transparent; text-decoration: none; }
+.menu a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+
+.slot { border: 1px dashed currentColor; border-radius: var(--radius-pill); padding: 0 var(--space-xs); color: color-mix(in oklab, currentColor 75%, transparent); }
+.glass-body { position: relative; isolation: isolate; border-radius: var(--radius-pill); padding: var(--space-2xs); }
+.tab { display: inline-block; padding-inline: var(--space-2xs); color: var(--color-ink); white-space: nowrap; }
+.tab--on { color: var(--color-accent-ink); }
+
+@media (max-width: 60rem) { .dock { position: static; } .menu__item { padding-inline: var(--space-sm); } }
+@media (max-width: 40rem) { .dock { padding: 0 var(--space-xs); border-radius: 1.25rem; justify-content: center; } .menu__glass, .menu ul { gap: 0; justify-content: center; } .menu__item { padding-inline: 7px; font-size: var(--text-sm); } }

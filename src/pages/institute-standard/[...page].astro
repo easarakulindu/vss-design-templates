@@ -5,4 +5,4 @@ export function getStaticPaths() {
   return INSTITUTE_PAGES.map(([p]) => ({ params: { page: p || undefined } }));
 }
 ---
-<Institute pro={false} page={Astro.params.page} />
+<Institute page={Astro.params.page} />

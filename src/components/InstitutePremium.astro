@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoFoot from './DemoFoot.astro';
+import Visit from './Visit.astro';
+import { e } from '../data/institute.js';
+import { INSTITUTE_PAGES as PAGES } from '../data/pages.js';
+import '../styles/institute-premium.css';
+
+const { page = '' } = Astro.props;
+const root = '/institute-premium';
+const home = page === '';
+const label = page === 'course' ? e.courses[0][0] : PAGES.find(([p]) => p === page)[1];
+const fonts = 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap';
+const times = [['All', 'Any time'], ['Weekends', 'Weekends'], ['Evenings', 'Evenings']];
+const when = (w) => (/Saturday|Sunday/.test(w) ? 'Weekends' : 'Evenings');
+const shots = [['edu-pair', 'Two people working at one laptop'], ['edu-craft', 'A wooden work table in a bright studio'], ['edu-room', 'A training room with people at computers']];
+---
+<Base title={`${label}: ${e.name} (premium demo)`} description={e.line} fonts={fonts}>
+  <div class="edu-pro">
+    <header class="bar">
+      <a class="bar__name" href={root}>{e.name}</a>
+      <nav aria-label="Main"><ul>{PAGES.slice(1).map(([p, n]) => <li><a href={`${root}/${p}`} aria-current={p === page ? 'page' : undefined}>{n}</a></li>)}</ul></nav>
+    </header>
+    <main id="main">
+      {home && (
+        <div class="container open">
+          <h1>{e.headline}</h1>
+          <div class="open__row">
+            <div>
+              <p class="lead">{e.line} Never tried it? Start here.</p>
+              <p class="actions"><a class="btn" href="#courses">Find my course</a></p>
+            </div>
+            {shots.map(([f, alt], i) => <figure class={`blob blob--${i}`}><img class="cover" src={`/photos/${f}.jpg`} alt={alt} /></figure>)}
+          </div>
+        </div>
+      )}
+
+      {!home && <div class="container page-head"><h1>{label}</h1></div>}
+
+      {(home || page === 'courses') && (
+        <section id="courses"><div class="container">
+          {home && <h2 class="pro-head">What could you make?</h2>}
+          <div class="tabs" role="group" aria-label="When are you free?"><span>When are you free?</span>{times.map(([k, n], i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}</div>
+          <ul class="cards">
+            {e.courses.map(([name, field, level, time, length, sum, makes], i) => (
+              <li data-item={when(time)} id={name.toLowerCase().replaceAll(' ', '-')}>
+                <p class="sticker">{field}, {level.toLowerCase()}</p>
+                <h3>{name}</h3>
+                <p>{sum}</p>
+                <p class="make"><strong>You leave with</strong> {makes}</p>
+                <p>{time}, {length}. Fee: <span class="slot">your fee</span></p>
+                <p>{i === 0 ? <a href={`${root}/course`}>Course details</a> : <a href={`${root}/contact`}>Ask about this course</a>}</p>
+              </li>
+            ))}
+          </ul>
+        </div></section>
+      )}
+
+      {(home || page === 'course') && (
+        <section class="road"><div class="container">
+          <h2 class="pro-head">{home ? 'Your learning path' : 'Where this leads'}</h2>
+          <div class="road__wrap">
+            <svg viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C 95 120, 95 200, 50 250 S 5 400, 50 500 S 95 650, 50 750 S 5 900, 50 1000" pathLength="1" /></svg>
+            <ol class="road__list">{e.path.map(([n, d]) => <li><h3>{n}</h3><p>{d}</p></li>)}</ol>
+          </div>
+        </div></section>
+      )}
+
+      {page === 'course' && (
+        <section><div class="container duo">
+          <div>
+            <p class="lead">{e.courses[0][5]}</p>
+            <h2 class="pro-head">What you will do</h2>
+            <ol class="outline">{e.outline.map((s) => <li data-rise>{s}</li>)}</ol>
+          </div>
+          <div>
+            <figure class="blob blob--0"><img class="cover" src="/photos/edu-lab.jpg" alt="A computer lab desk and monitor" /></figure>
+            <dl class="hours"><dt>When</dt><dd>{e.courses[0][3]}</dd><dt>Length</dt><dd>{e.courses[0][4]}</dd><dt>Level</dt><dd>{e.courses[0][2]}</dd><dt>Bring</dt><dd>A laptop, if you have one</dd><dt>Fee</dt><dd><span class="slot">your fee</span></dd></dl>
+            <p class="actions"><a class="btn" href={`${root}/contact`}>Register</a></p>
+          </div>
+        </div></section>
+      )}
+
+      {(home || page === 'about') && (
+        <section><div class="container duo">
+          <figure class="blob blob--1" data-rise><img class="cover" src="/photos/edu-craft.jpg" alt="A wooden work table with chairs in a bright studio" loading="lazy" /></figure>
+          <div data-rise>
+            <h2 class="pro-head">Worried you will fall behind?</h2>
+            <p class="lead">{e.about}</p>
+            <p class="note">Group size: <span class="slot">your class size</span></p>
+            <p class="note">Missed a week? <span class="slot">how students catch up</span></p>
+            <p class="note">Your teacher: <span class="slot">name and face</span></p>
+            <p class="review slot">A real student's words go here, once you have them.</p>
+          </div>
+        </div></section>
+      )}
+
+      {page === 'gallery' && (
+        <section><div class="container photos">
+          {[...shots, ['edu-lab', 'A computer lab desk']].map(([f, alt], i) => <figure class={`blob blob--${i % 3}`} data-rise><img class="cover" src={`/photos/${f}.jpg`} alt={alt} loading="lazy" /></figure>)}
+        </div></section>
+      )}
+
+      {(home || page === 'contact') && (
+        <section id="register"><div class="container">
+          <h2 class="pro-head centred">Save your place</h2>
+          <form class="sheet" data-demo="Demo only: nothing was sent.">
+            <label>Name<input name="name" autocomplete="name" required /></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+            <label>Course<select name="course">{e.courses.map(([n]) => <option>{n}</option>)}</select></label>
+            <button class="btn" type="submit">Sign me up</button>
+            <p role="status" data-status></p>
+          </form>
+          <p class="note centred">We reply within <span class="slot">your reply time</span>. Nothing is paid now.</p>
+        </div></section>
+      )}
+
+      {page === 'contact' && <section><div class="container"><Visit b={e} /></div></section>}
+    </main>
+    <DemoFoot name={e.name} credits={e.credits} />
+  </div>
+  <script>
+    import '../scripts/demo';
+    // The path draws itself as you read down it.
+    const road = document.querySelector<HTMLElement>('.road__wrap');
+    if (road && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('still')) {
+      road.classList.add('is-live');
+      const stops = [...road.querySelectorAll('li')];
+      const draw = () => {
+        const box = road.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - box.top) / box.height));
+        road.style.setProperty('--left', String(1 - p));
+        stops.forEach((li) => li.classList.toggle('is-on', li.getBoundingClientRect().top < innerHeight * 0.75));
+      };
+      addEventListener('scroll', draw, { passive: true });
+      addEventListener('resize', draw);
+      draw();
+    }
+  </script>
+</Base>

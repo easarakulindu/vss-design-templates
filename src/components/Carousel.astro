@@ -4,8 +4,11 @@ import Price from './Price.astro';
 import Want from './Want.astro';
 import { samples } from '../data/showcase.js';
 const n = samples.length;
-// Where each preview sits: -1 left, 0 featured, 1 right, anything else is off stage.
-const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
+const shot = (s) => `/shots/${s.slug}.jpg?v=4`;
+const tiers = ['standard', 'premium'];
+const tier = (s) => (s.slug.endsWith('-premium') ? 'premium' : 'standard');
+// place of a sample among the others of its tier, for the first paint of the ring
+const place = samples.map((s, i) => samples.slice(0, i).filter((o) => tier(o) === tier(s)).length);
 ---
 <section id="samples" class="show" aria-roledescription="carousel" aria-label="Sample sites">
   <div class="container">
@@ -14,15 +17,19 @@ const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
       <a href="/samples">Show more</a>
     </div>
     <Offer />
+    <div class="tiers" role="group" aria-label="Which kind of site">
+      {tiers.map((t, i) => <button type="button" data-tier={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+    </div>
 
     <div class="show__stage">
       <ul class="slides">
         {samples.map((s, i) => (
-          <li class:list={['slide', { 'is-active': i === 0 }]} aria-label={`${i + 1} of ${n}`}>
+          <li class:list={['slide', { 'is-active': i === 0, 'is-under': i === 1 }]} data-of={tier(s)} aria-label={s.name}>
             <figure class="slide__shot">
               {s.slug
-                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><img class="cover" src={`/shots/${s.slug}.jpg?v=2`} alt="" width="1440" height="900" /></a>
+                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><img class="cover" src={shot(s)} alt="" width="1440" height="900" /></a>
                 : <span class="slide__soon">{s.name}<small>Coming soon</small></span>}
+              <button type="button" class="peek" data-go={i} aria-label={`Bring ${s.name} to the front`}><span>{tier(s) === 'premium' ? 'Premium' : 'Standard'}</span></button>
             </figure>
             <div class="slide__info">
               <h3>{s.name}</h3>
@@ -34,15 +41,13 @@ const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
         ))}
       </ul>
 
-      <div class="thumbs">
-        <div class="thumbs__track">
-          {samples.map((s, i) => (
-            <button type="button" class="thumb" data-go={i} data-pos={pos(i, 0)} aria-label={`Show ${s.name}`}>
-              {s.slug ? <img class="cover" src={`/shots/${s.slug}.jpg?v=2`} alt="" width="1440" height="900" /> : <span>{s.name}</span>}
-              <i class="thumb__progress"></i>
-            </button>
-          ))}
-        </div>
+      <div class="spiral">
+        {samples.map((s, i) => (
+          <button type="button" class="thumb" data-go={i} data-k={i} data-of={tier(s)} hidden={tier(s) !== tiers[0]} style={`--a:${place[i] * (360 / (n / 2))}; --s:${1 - place[i] * 0.2}`} aria-label={`Show ${s.name}`}>
+            {s.slug ? <img class="cover" src={shot(s)} alt="" width="1440" height="900" /> : <span>{s.name}</span>}
+            <i class="thumb__progress"></i>
+          </button>
+        ))}
         <button type="button" class="thumbs__pause" data-pause aria-pressed="false">Pause</button>
       </div>
     </div>

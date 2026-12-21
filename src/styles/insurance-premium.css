@@ -2,6 +2,7 @@
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./common.css");
+@import url("./premium-shared.css");
 @view-transition { navigation: auto; }
 :root {
   color-scheme: light;
@@ -21,25 +22,6 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .ins-pro .foot { margin-top: var(--section-gap-s); }
 h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); }
 section { padding-block: var(--section-gap-s); }
-
-/* floating menu: clear glass; the CSS look is only the fallback before it draws */
-.dock { position: sticky; top: var(--space-md); z-index: var(--z-sticky-nav); isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-xl); width: min(100% - 2 * var(--space-md), 62rem); margin: var(--space-md) auto 0; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border-radius: 2rem; }
-.dock:not([data-glass-ready]) { border: 1px solid var(--color-rule); background: color-mix(in oklab, var(--color-cream) 80%, transparent); backdrop-filter: blur(10px); }
-.dock > .wordmark, .dock > .menu { position: relative; z-index: 1; }
-.dock .wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.dock--dark { --color-ink: var(--color-cream); --color-tint: oklch(96% 0.025 110 / 0.2); color: var(--color-cream); }
-.dock { transition: color var(--dur-short); }
-.menu__glass, .menu ul { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
-.menu__item { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: var(--space-md); border-radius: var(--radius-pill); white-space: nowrap; }
-.menu__glass { position: relative; isolation: isolate; color: var(--color-ink); }
-.menu__glass .menu__item { position: relative; }
-.menu__on { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--color-tint); }
-[data-glass-moving] .menu__on { opacity: 0; }
-.menu__label { position: relative; z-index: 2; }
-.menu nav { position: absolute; inset: 0; z-index: 3; }
-.menu ul { margin: 0; padding: 0; list-style: none; }
-.menu a { color: transparent; text-decoration: none; }
-.menu a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
 
 /* hero: the object you want to protect */
 .hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: calc(100svh - 4rem); padding-block: var(--space-md) var(--space-xl); }
