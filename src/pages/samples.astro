@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Price from '../components/Price.astro';
+import { site } from '../site.js';
+import { samples } from '../data/showcase.js';
+import '../styles/home.css';
+---
+<Base title={`All samples by ${site.name}`} description="Every sample website." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap">
+  <header class="container nav"><Brand /></header>
+  <main id="main">
+    <section>
+      <div class="container">
+        <h1>All samples</h1>
+        <p class="offer" data-until={site.offer.until}>{site.offer.name}: {site.offer.percent}% off until {site.offer.untilText}.</p>
+        <ul class="grid grid--wide">
+          {samples.map((s) => <li>{s.slug ? <a href={`/${s.slug}`}><figure><img class="cover" src={`/shots/${s.slug}.jpg`} alt="" width="1440" height="900" /></figure><h3>{s.name}</h3></a> : <><figure class="soon">Coming soon</figure><h3>{s.name}</h3></>}<p>{s.line}</p><Price price={s.price} why={s.why} /></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="container foot"><p><a href="/#contact">Contact us</a></p></footer>
+  <script>
+    import '../scripts/offer';
+    import '../scripts/grow';
+  </script>
+</Base>

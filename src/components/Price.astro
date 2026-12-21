@@ -1,0 +1,11 @@
+---
+import { site } from '../site.js';
+const { price, why } = Astro.props;
+const rs = (n) => `Rs ${n.toLocaleString('en-US')}`;
+const { percent } = site.offer;
+---
+<p class="price" data-until={site.offer.until}>
+  <span class="price__now">From <strong>{rs(price)}</strong></span>
+  <span class="price__offer">From <s><span class="visually-hidden">was </span>{rs(price)}</s> <strong>{rs((price * (100 - percent)) / 100)}</strong></span>
+</p>
+<p class="why">{why}</p>

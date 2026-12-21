@@ -1,0 +1,8 @@
+---
+import { site } from '../site.js';
+const { dark } = Astro.props;
+---
+<a class="brand" href="/" aria-label={`${site.short}, ${site.name}: home`}>
+  <img src={dark ? '/logo/a-dark.svg' : '/logo/a.svg'} alt="" width="52" height="52" />
+  <span><strong>{site.short}</strong><small>{site.name}</small></span>
+</a>

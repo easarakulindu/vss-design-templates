@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Hero from '../components/Hero.astro';
+import Carousel from '../components/Carousel.astro';
+import Want from '../components/Want.astro';
+import { site } from '../site.js';
+import { layouts, looks, motions, addons } from '../data/showcase.js';
+import '../styles/home.css';
+---
+<Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap">
+  <header class="container nav nav--hero">
+    <Brand dark />
+    <nav aria-label="Main"><ul><li><a href="#samples">Samples</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#looks">Aesthetics</a></li><li><a href="#motion">Animations</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  </header>
+  <main id="main">
+    <Hero />
+    <Carousel />
+
+    <section id="layouts" class="band">
+      <div class="container">
+        <h2>Layouts</h2>
+        <p class="lead">How your page is arranged.</p>
+        <ul class="grid grid--five">
+          {layouts.map(([k, n, d]) => <li><div class={`wire wire--${k}`} aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>{n}</h3><p>{d}</p><Want item={`${n} layout`} /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="looks">
+      <div class="container">
+        <h2>Design aesthetics</h2>
+        <p class="lead">The same card in five styles.</p>
+        <ul class="grid grid--five">
+          {looks.map(([k, n]) => (
+            <li>
+              <div class={`look look--${k}`}><div class="card"><strong>Morning class</strong><span>Saturday, 9 to 11</span><em>Join</em></div></div>
+              <h3>{n}</h3><Want item={`${n} style`} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="motion" class="band">
+      <div class="container">
+        <h2>Animations</h2>
+        <p class="lead">Watch each effect, then pick your favourites.</p>
+        <ul class="grid grid--three">
+          {motions.map(([k, n, d]) => (
+            <li>
+              <div class={`stage stage--${k}`} aria-hidden="true"><b></b><b></b><b></b></div>
+              <h3>{n}</h3><p>{d}</p>
+              <div class="row"><Want item={`${n} animation`} /><button type="button" class="replay">Replay<span class="visually-hidden">: {n}</span></button></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="addons">
+      <div class="container">
+        <h2>Add-ons</h2>
+        <ul class="rows">{addons.map(([n, d]) => <li><h3>{n}</h3><p>{d}</p><Want item={n} /></li>)}</ul>
+      </div>
+    </section>
+
+    <section id="contact" class="field">
+      <div class="container">
+        <h2>Tell us what you picked</h2>
+        <p class="lead" data-picks aria-live="polite">Tick "I want this" on anything you like.</p>
+        <div class="actions">
+          <a class="btn" data-send="whatsapp" data-to={site.whatsapp} href={`https://wa.me/${site.whatsapp}`}>Send on WhatsApp</a>
+          <a class="btn" data-send="email" data-to={site.email} href={`mailto:${site.email}`}>Send by email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container foot"><p>{site.name}. Sample businesses shown here are made up.</p></footer>
+  <script>
+    import '../scripts/home';
+    import '../scripts/offer';
+    import '../scripts/grow';
+  </script>
+</Base>

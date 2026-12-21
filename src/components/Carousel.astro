@@ -1,0 +1,53 @@
+---
+import Price from './Price.astro';
+import Want from './Want.astro';
+import { site } from '../site.js';
+import { samples } from '../data/showcase.js';
+const n = samples.length;
+// Where each preview sits: -1 left, 0 featured, 1 right, anything else is off stage.
+const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
+---
+<section id="samples" class="show" aria-roledescription="carousel" aria-label="Sample sites">
+  <div class="container">
+    <div class="show__head">
+      <h2>Look at our samples</h2>
+      <a href="/samples">Show more</a>
+    </div>
+    <p class="offer" data-until={site.offer.until}>{site.offer.name}: {site.offer.percent}% off until {site.offer.untilText}.</p>
+
+    <div class="show__stage">
+      <ul class="slides">
+        {samples.map((s, i) => (
+          <li class:list={['slide', { 'is-active': i === 0 }]} aria-label={`${i + 1} of ${n}`}>
+            <figure class="slide__shot">
+              {s.slug
+                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><img class="cover" src={`/shots/${s.slug}.jpg`} alt="" width="1440" height="900" /></a>
+                : <span class="slide__soon">{s.name}<small>Coming soon</small></span>}
+            </figure>
+            <div class="slide__info">
+              <h3>{s.name}</h3>
+              <p>{s.line}</p>
+              <Price price={s.price} why={s.why} />
+              {s.slug && <div class="slide__actions"><a class="btn" href={`/${s.slug}`}>View this site</a><Want item={s.name} /></div>}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="thumbs">
+        <div class="thumbs__track">
+          {samples.map((s, i) => (
+            <button type="button" class="thumb" data-go={i} data-pos={pos(i, 0)} aria-label={`Show ${s.name}`}>
+              {s.slug ? <img class="cover" src={`/shots/${s.slug}.jpg`} alt="" width="1440" height="900" /> : <span>{s.name}</span>}
+              <i class="thumb__progress"></i>
+            </button>
+          ))}
+        </div>
+        <button type="button" class="thumbs__pause" data-pause aria-pressed="false">Pause</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/carousel';
+</script>
