@@ -1,0 +1,17 @@
+/* Hallmark · shape: course list · genre: playful · theme: custom bright paper · job: enquire · v2.0.0 */
+@import url("./pages.css");
+:root {
+  --color-paper: oklch(98% 0.015 95); --color-paper-2: oklch(93% 0.07 95); --color-ink: oklch(24% 0.05 285); --color-muted: oklch(46% 0.04 285);
+  --color-rule: oklch(84% 0.05 95); --color-accent: oklch(50% 0.2 295); --color-accent-ink: oklch(98% 0.01 95); --color-focus: oklch(50% 0.2 295);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-body: "Nunito Sans", system-ui, sans-serif; --display-weight: 700; --tracking-display: -0.025em; --radius-pill: 999px;
+}
+.opening { text-align: center; display: grid; justify-items: center; }
+.opening .wide { width: 100%; }
+.courses { list-style: none; padding: 0; margin-bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.courses li { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-lg); background: var(--color-paper-2); }
+.band .courses li { background: var(--color-paper); }
+.tag, .when { font-size: var(--text-sm); color: var(--color-muted); }
+.when { color: var(--color-ink); font-weight: 600; }
+.outline { padding-left: var(--space-lg); }
+.outline li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+@media (max-width: 60rem) { .courses { grid-template-columns: minmax(0, 1fr); } }

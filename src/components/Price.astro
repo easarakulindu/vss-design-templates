@@ -2,9 +2,11 @@
 import { site } from '../site.js';
 const { price, why } = Astro.props;
 const rs = (n) => `Rs ${n.toLocaleString('en-US')}`;
-const { percent } = site.offer;
+// Both offers give the same discount, so one struck price covers the whole run.
+const { percent, from } = site.offers[0];
+const { until } = site.offers.at(-1);
 ---
-<p class="price" data-until={site.offer.until}>
+<p class="price" data-from={from} data-until={until}>
   <span class="price__now">From <strong>{rs(price)}</strong></span>
   <span class="price__offer">From <s><span class="visually-hidden">was </span>{rs(price)}</s> <strong>{rs((price * (100 - percent)) / 100)}</strong></span>
 </p>

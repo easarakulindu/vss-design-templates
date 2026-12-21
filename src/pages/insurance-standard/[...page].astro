@@ -1,0 +1,8 @@
+---
+import Insurance from '../../components/Insurance.astro';
+import { INSURANCE_PAGES } from '../../data/pages.js';
+export function getStaticPaths() {
+  return INSURANCE_PAGES.map(([p]) => ({ params: { page: p || undefined } }));
+}
+---
+<Insurance pro={false} page={Astro.params.page} />

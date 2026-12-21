@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoNav from './DemoNav.astro';
+import DemoFoot from './DemoFoot.astro';
+import Visit from './Visit.astro';
+import { e } from '../data/institute.js';
+import standard from '../styles/institute-standard.css?url';
+import premium from '../styles/institute-premium.css?url';
+import { INSTITUTE_PAGES as PAGES } from '../data/pages.js';
+
+const { pro, page = '' } = Astro.props;
+const root = pro ? '/institute-premium' : '/institute-standard';
+const home = page === '';
+const label = page === 'course' ? e.courses[0][0] : PAGES.find(([p]) => p === page)[1];
+const fonts = pro
+  ? 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter+Tight:wght@400;500&display=swap'
+  : 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Nunito+Sans:wght@400;600&display=swap';
+const fields = ['All', 'Digital', 'Creative', 'Business'];
+const list = home ? e.courses.slice(0, 3) : e.courses;
+---
+<Base title={`${label}: ${e.name} (${pro ? 'premium' : 'standard'} demo)`} description={e.line} fonts={fonts}>
+  <link rel="stylesheet" href={pro ? premium : standard} />
+  <DemoNav name={e.name} root={root} pages={PAGES} page={page} />
+  <main id="main">
+    {home && !pro && (
+      <div class="container opening">
+        <h1>{e.headline}</h1>
+        <p class="lead">{e.line}</p>
+        <p class="actions"><a class="btn" href={`${root}/courses`}>See the courses</a></p>
+        <figure class="wide"><img class="cover" src="/photos/edu-room.jpg" alt="A bright training room with people at computers" fetchpriority="high" /></figure>
+      </div>
+    )}
+    {home && pro && (
+      <div class="container opening">
+        <div><h1>{e.headline}</h1><p class="lead">{e.line}</p><p class="actions"><a class="btn" href={`${root}/courses#register`}>Register</a><a href={`${root}/courses`}>Browse courses</a></p></div>
+        <figure class="frame"><img class="cover" src="/photos/edu-pair.jpg" alt="Two people working at one laptop, seen from behind" fetchpriority="high" /></figure>
+      </div>
+    )}
+    {!home && <div class="container page-head"><h1>{label}</h1></div>}
+
+    {(home || page === 'courses') && (
+      <section><div class="container">
+        {home && <h2>{pro ? 'Starting soon' : 'Popular workshops'}</h2>}
+        {pro && !home && <div class="tabs" role="group" aria-label="Filter the courses">{fields.map((f, i) => <button type="button" data-kind={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}</div>}
+        <ul class="courses">{list.map(([n, f, lv, when, len, sum], i) => (
+          <li data-rise data-item={f}>
+            <p class="tag">{f}, {lv.toLowerCase()}</p>
+            <h3>{n}</h3><p>{sum}</p><p class="when">{when}, {len}</p>
+            <p>{i === 0 ? <a href={`${root}/course`}>Course details</a> : <a href={`${root}/contact`}>Ask about this course</a>}</p>
+          </li>
+        ))}</ul>
+        {home && <p class="actions"><a href={`${root}/courses`}>All courses</a></p>}
+      </div></section>
+    )}
+
+    {pro && page === 'courses' && (
+      <section class="band"><div class="container">
+        <h2>Weekly schedule</h2>
+        <div class="table"><table><thead><tr><th scope="col">When</th><th scope="col">Course</th><th scope="col">Length</th></tr></thead>
+          <tbody>{e.courses.map(([n, f, , when, len]) => <tr data-item={f}><td>{when}</td><td>{n}</td><td>{len}</td></tr>)}</tbody></table></div>
+      </div></section>
+    )}
+
+    {page === 'course' && (
+      <section><div class="container split split--top">
+        <div>
+          <p class="lead">{e.courses[0][5]}</p>
+          <h2>What you will do</h2>
+          <ol class="outline">{e.outline.map((s) => <li data-rise>{s}</li>)}</ol>
+        </div>
+        <div>
+          <figure class="frame"><img class="cover" src="/photos/edu-lab.jpg" alt="A computer lab with a clean desk and monitor" /></figure>
+          <dl class="hours"><dt>When</dt><dd>{e.courses[0][3]}</dd><dt>Length</dt><dd>{e.courses[0][4]}</dd><dt>Level</dt><dd>{e.courses[0][2]}</dd><dt>Bring</dt><dd>A laptop, if you have one</dd><dt>Fee</dt><dd>Your fee goes here</dd></dl>
+          <p class="actions"><a class="btn" href={pro ? `${root}/courses#register` : `${root}/contact`}>{pro ? 'Register' : 'Enquire'}</a></p>
+        </div>
+      </div></section>
+    )}
+
+    {(home && pro) && (
+      <section class="band"><div class="container">
+        <h2>Your learning path</h2>
+        <ol class="path">{e.path.map(([n, d]) => <li data-rise><h3>{n}</h3><p>{d}</p></li>)}</ol>
+      </div></section>
+    )}
+
+    {(home || page === 'about') && (
+      <section class={pro ? '' : 'band'}><div class="container split">
+        <figure class="frame"><img class="cover" src="/photos/edu-craft.jpg" alt="A wooden work table with chairs in a bright studio" loading="lazy" /></figure>
+        <div data-rise><h2>How we teach</h2><p class="lead">{e.about}</p>{home && <p class="actions"><a href={`${root}/about`}>About us</a></p>}</div>
+      </div></section>
+    )}
+
+    {page === 'gallery' && (
+      <section><div class="container photos">
+        {[['edu-room', 'A bright training room'], ['edu-pair', 'Two people working at one laptop'], ['edu-craft', 'A craft work table'], ['edu-lab', 'A computer lab desk']].map(([f, alt]) => <figure class="frame" data-rise><img class="cover" src={`/photos/${f}.jpg`} alt={alt} loading="lazy" /></figure>)}
+      </div></section>
+    )}
+
+    {pro && page === 'courses' && (
+      <section id="register"><div class="container split split--top">
+        <div><h2>Register</h2><p class="lead">We confirm your place by message.</p></div>
+        <form class="form" data-demo="Demo only: nothing was sent.">
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Course<select name="course">{e.courses.map(([n]) => <option>{n}</option>)}</select></label>
+          <button class="btn" type="submit">Register</button>
+          <p role="status" data-status></p>
+        </form>
+      </div></section>
+    )}
+
+    {page === 'contact' && (
+      <section><div class="container split split--top">
+        <form class="form" data-demo="Demo only: nothing was sent.">
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+          <label>Course<select name="course">{e.courses.map(([n]) => <option>{n}</option>)}</select></label>
+          <label>Your question<textarea name="message" rows="4" required></textarea></label>
+          <button class="btn" type="submit">Send enquiry</button>
+          <p role="status" data-status></p>
+        </form>
+        <Visit b={e} />
+      </div></section>
+    )}
+  </main>
+  <DemoFoot name={e.name} credits={e.credits} />
+  <script>
+    import '../scripts/demo';
+  </script>
+</Base>

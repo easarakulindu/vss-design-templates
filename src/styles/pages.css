@@ -1,0 +1,30 @@
+/* Hallmark · shared layout for the insurance and institute demos · v2.0.0 */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./common.css");
+section { padding-block: var(--section-gap-s); }
+.band { background: var(--color-paper-2); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); align-items: center; }
+.split--top { align-items: start; }
+.split h2 { margin-bottom: var(--space-lg); }
+.frame { aspect-ratio: 4 / 3; }
+.wide { height: min(62svh, 560px); margin-top: var(--space-2xl); }
+.opening { padding-block: var(--space-3xl) 0; }
+.opening h1, .intro-band h1 { font-size: clamp(2.75rem, 6vw, 5.5rem); }
+.opening .lead { margin-top: var(--space-lg); }
+.page-head { padding-block: var(--space-2xl) 0; }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.photos > * { aspect-ratio: 4 / 3; min-height: 0; }
+.hours { display: grid; grid-template-columns: auto auto; justify-content: start; gap: var(--space-xs) var(--space-xl); margin-block: var(--space-xl); }
+.hours dd { margin: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xl); }
+.tabs button { min-height: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-muted); border-radius: var(--radius-pill); background: none; color: inherit; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.table { overflow-x: auto; margin-top: var(--space-xl); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+h2 + .cover-list, h2 + .courses, h2 + .steps, h2 + .path, h2 + .outline { margin-top: var(--space-2xl); }
+.lead + h2 { margin-top: var(--space-2xl); }
+@media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .photos { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .nav ul { column-gap: var(--space-md); row-gap: 0; } }

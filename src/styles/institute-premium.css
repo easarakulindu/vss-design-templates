@@ -1,0 +1,22 @@
+/* Hallmark · shape: catalogue with filter and path · genre: modern-minimal · theme: custom night indigo · job: register · v2.0.0 */
+@import url("./pages.css");
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(19% 0.04 275); --color-paper-2: oklch(24% 0.055 275); --color-ink: oklch(95% 0.01 270); --color-muted: oklch(76% 0.035 270);
+  --color-rule: oklch(38% 0.05 275); --color-accent: oklch(80% 0.16 165); --color-accent-ink: oklch(19% 0.04 275); --color-focus: oklch(80% 0.16 165);
+  --font-display: "Space Grotesk", system-ui, sans-serif; --font-body: "Inter Tight", system-ui, sans-serif; --display-weight: 600; --tracking-display: -0.03em; --radius-pill: 10px;
+}
+.opening { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+.opening h1 { font-size: clamp(3rem, 6.5vw, 6.5rem); }
+.opening .actions { align-items: center; }
+.courses { list-style: none; padding: 0; margin-bottom: 0; }
+.courses li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--space-xs) var(--space-lg); padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.courses h3 { grid-row: span 2; font-size: var(--text-2xl); }
+.tag, .when { font-size: var(--text-sm); color: var(--color-muted); }
+.path { list-style: none; padding: 0; margin-bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); counter-reset: step; }
+.path li { counter-increment: step; border-top: 3px solid var(--color-accent); padding-top: var(--space-md); }
+.path li::before { content: counter(step); display: block; font: var(--display-weight) var(--text-display-s) var(--font-display); color: var(--color-accent); }
+.path p { margin-top: var(--space-xs); color: var(--color-muted); }
+.outline { padding-left: var(--space-lg); }
+.outline li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+@media (max-width: 60rem) { .opening, .courses li, .path { grid-template-columns: minmax(0, 1fr); } .courses h3 { grid-row: auto; } }

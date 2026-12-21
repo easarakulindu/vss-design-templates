@@ -1,7 +1,7 @@
 // Clicking a sample grows its picture to fill the screen, then opens that site.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 document.addEventListener('click', (e) => {
-  const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="/restaurant"]');
+  const link = (e.target as Element).closest<HTMLAnchorElement>('a[href$="-standard"], a[href$="-premium"]');
   if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || still.matches) return;
   const img = link.querySelector('img') ?? link.closest('li')?.querySelector('img');
   if (!img) return;

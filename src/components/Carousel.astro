@@ -1,7 +1,7 @@
 ---
+import Offer from './Offer.astro';
 import Price from './Price.astro';
 import Want from './Want.astro';
-import { site } from '../site.js';
 import { samples } from '../data/showcase.js';
 const n = samples.length;
 // Where each preview sits: -1 left, 0 featured, 1 right, anything else is off stage.
@@ -13,7 +13,7 @@ const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
       <h2>Look at our samples</h2>
       <a href="/samples">Show more</a>
     </div>
-    <p class="offer" data-until={site.offer.until}>{site.offer.name}: {site.offer.percent}% off until {site.offer.untilText}.</p>
+    <Offer />
 
     <div class="show__stage">
       <ul class="slides">
