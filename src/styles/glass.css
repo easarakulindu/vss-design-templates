@@ -1,0 +1,10 @@
+/* Tailwind for the glass controls only: theme and utilities, no global reset, so the other pages are untouched. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/liquid-glass";
+@source "../components/premium";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@layer base {
+  .glass-scope, .glass-scope * { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+  .glass-scope button { appearance: none; background: transparent; color: inherit; font: inherit; }
+}

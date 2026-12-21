@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoFoot from './DemoFoot.astro';
+import Visit from './Visit.astro';
+import Dock from './premium/Dock.tsx';
+import Protect from './premium/Protect.tsx';
+import Quote from './premium/Quote.tsx';
+import ClaimStory from './premium/ClaimStory.astro';
+import { b } from '../data/insurance.js';
+import { INSURANCE_PAGES as PAGES } from '../data/pages.js';
+import '../styles/glass.css';
+import '../styles/insurance-premium.css';
+
+const { page = '' } = Astro.props;
+const root = '/insurance-premium';
+const home = page === '';
+const label = PAGES.find(([p]) => p === page)[1];
+const fonts = 'https://fonts.googleapis.com/css2?family=Newsreader:wght@500&family=Figtree:wght@400;500;600&display=swap';
+const kinds = b.services.map(([n]) => n);
+const credits = [...b.credits,
+  ['BrendelSignature, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Suburban_tract_house.JPG'],
+  ['Alexander Migl, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_IMG_4023.jpg'],
+  ['Sandrine Z, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Belber_Striped_Suitcase.jpg']];
+---
+<Base title={`${label}: ${b.name} (premium demo)`} description={b.line} fonts={fonts}>
+  <div class="ins-pro">
+    <Dock client:load name={b.name} root={root} pages={PAGES} page={page} />
+    <main id="main">
+      {home && (
+        <>
+          <div class="container hero">
+            <h1>{b.headline}</h1>
+            <p class="lead">{b.line}</p>
+            <Protect client:load />
+            <p class="actions"><a class="btn" href="#quote">Get a quote</a></p>
+          </div>
+          <section class="proof" aria-label="Why trust us"><div class="container">
+            <dl class="proof__list">
+              {[['Registration no.', 'Your regulator number'], ['In business since', 'Your start year'], ['Insurers we compare', 'Your partner insurers'], ['Our team', 'Your names and faces']].map(([k, v]) => <div><dt>{k}</dt><dd class="slot">{v}</dd></div>)}
+            </dl>
+          </div></section>
+          <ClaimStory steps={b.claim} title="When you need to claim" />
+          <section><div class="container handler">
+            <figure class="person" data-rise>
+              <div class="slot person__photo">Photo of your claims person</div>
+              <figcaption><strong class="slot">Their name</strong><span class="slot">Their direct number</span></figcaption>
+            </figure>
+            <div data-rise>
+              <h2>One person handles your claim</h2>
+              <p class="lead">You get a name and a number, so you never have to explain it twice.</p>
+              <h3>What happens next</h3>
+              <ol class="next">
+                <li>We reply within <span class="slot">your reply time</span>.</li>
+                <li>We speak <span class="slot">your languages</span>, by call or WhatsApp.</li>
+                <li>We tell you when anything changes.</li>
+              </ol>
+              <details class="term"><summary>What is an excess?</summary><p>The part of a claim you pay yourself. If a repair costs Rs 50,000 and your excess is Rs 5,000, the insurer pays Rs 45,000 when the claim is approved.</p></details>
+              <p class="review slot">A real client's review goes here, once you have one.</p>
+            </div>
+          </div></section>
+          <section><div class="container">
+            <h2>What we arrange</h2>
+            <ul class="bento">{b.services.map(([n, d]) => <li data-rise><a href={`${root}/services#${n.toLowerCase()}`}><h3>{n}</h3><p>{d}</p></a></li>)}</ul>
+          </div></section>
+          <section id="quote"><div class="container quote-wrap">
+            <h2>Get a quote</h2>
+            <p class="lead">Three short steps. We reply with options side by side.</p>
+            <Quote client:visible kinds={kinds} />
+          </div></section>
+        </>
+      )}
+
+      {!home && page !== 'about' && <div class="container page-head"><h1>{label}</h1></div>}
+
+      {page === 'services' && (
+        <section><div class="container deck">
+          {b.services.map(([n, d], i) => (
+            <article id={n.toLowerCase()} style={`--i:${i}`}>
+              <h2>{n}</h2><p class="lead">{d}</p><p><a href={`${root}/contact`}>Ask about {n.toLowerCase()} cover</a></p>
+            </article>
+          ))}
+        </div></section>
+      )}
+
+      {page === 'about' && (
+        <>
+          <div class="container statement"><h1>We work for you, not for one insurer.</h1></div>
+          <section><div class="container collage">
+            <figure class="collage__a" data-rise><img class="cover" src="/photos/ins-home.jpg" alt="A low timber house behind tall wildflowers" /></figure>
+            <p class="lead" data-rise>{b.about}</p>
+            <figure class="collage__b" data-rise><img class="cover" src="/photos/ins-street.jpg" alt="A brick building with shops on a sunny street" /></figure>
+          </div></section>
+        </>
+      )}
+
+      {page === 'claims' && (
+        <>
+          <ClaimStory steps={b.claim} title="What to do" />
+          <section><div class="container"><p class="actions"><a class="btn" href="#main" data-demo="WhatsApp would open here with a claim message.">Report a claim</a></p><p role="status" data-status></p></div></section>
+        </>
+      )}
+
+      {page === 'gallery' && (
+        <section><div class="container fan">
+          <figure data-rise><img class="cover" src="/photos/ins-street.jpg" alt="A brick building with shops on a sunny street" /></figure>
+          <div data-rise>Your team photo goes here</div>
+          <figure data-rise><img class="cover" src="/photos/ins-house.jpg" alt="A brick family house with a front garden" /></figure>
+          <div data-rise>Your certificate goes here</div>
+          <figure data-rise><img class="cover" src="/photos/ins-home.jpg" alt="A low timber house behind tall wildflowers" /></figure>
+        </div></section>
+      )}
+
+      {page === 'contact' && (
+        <section><div class="container contact">
+          <div id="quote"><h2>Get a quote</h2><Quote client:load kinds={kinds} /></div>
+          <Visit b={b} />
+        </div></section>
+      )}
+    </main>
+    <DemoFoot name={b.name} credits={credits} />
+  </div>
+  <script>
+    import '../scripts/demo';
+  </script>
+</Base>

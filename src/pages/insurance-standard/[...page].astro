@@ -5,4 +5,4 @@ export function getStaticPaths() {
   return INSURANCE_PAGES.map(([p]) => ({ params: { page: p || undefined } }));
 }
 ---
-<Insurance pro={false} page={Astro.params.page} />
+<Insurance page={Astro.params.page} />

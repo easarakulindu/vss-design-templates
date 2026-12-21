@@ -5,33 +5,23 @@ import DemoFoot from './DemoFoot.astro';
 import Visit from './Visit.astro';
 import { b } from '../data/insurance.js';
 import standard from '../styles/insurance-standard.css?url';
-import premium from '../styles/insurance-premium.css?url';
 import { INSURANCE_PAGES as PAGES } from '../data/pages.js';
 
-const { pro, page = '' } = Astro.props;
-const root = pro ? '/insurance-premium' : '/insurance-standard';
+const { page = '' } = Astro.props;
+const root = '/insurance-standard';
 const home = page === '';
 const label = PAGES.find(([p]) => p === page)[1];
-const fonts = pro
-  ? 'https://fonts.googleapis.com/css2?family=Newsreader:wght@500&family=Figtree:wght@400;500&display=swap'
-  : 'https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:wght@400;600&display=swap';
+const fonts = 'https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:wght@400;600&display=swap';
 ---
-<Base title={`${label}: ${b.name} (${pro ? 'premium' : 'standard'} demo)`} description={b.line} fonts={fonts}>
-  <link rel="stylesheet" href={pro ? premium : standard} />
+<Base title={`${label}: ${b.name} ($standard demo)`} description={b.line} fonts={fonts}>
+  <link rel="stylesheet" href={standard} />
   <DemoNav name={b.name} root={root} pages={PAGES} page={page} />
   <main id="main">
-    {home && !pro && (
+    {home && (
       <div class="intro-band"><div class="container split">
         <div><h1>{b.headline}</h1><p class="lead">{b.line}</p><p class="actions"><a class="btn" href={`${root}/contact`}>Ask for a quote</a></p></div>
         <figure class="frame"><img class="cover" src="/photos/ins-house.jpg" alt="A brick family house with a front garden" fetchpriority="high" /></figure>
       </div></div>
-    )}
-    {home && pro && (
-      <div class="container opening">
-        <h1>{b.headline}</h1>
-        <div class="opening__row"><p class="lead">{b.line}</p><p class="actions"><a class="btn" href="#quote">Get a quote</a><a href={`${root}/claims`}>Making a claim</a></p></div>
-        <figure class="wide"><img class="cover" src="/photos/ins-home.jpg" alt="A low timber house behind tall wildflowers" fetchpriority="high" /></figure>
-      </div>
     )}
     {!home && <div class="container page-head"><h1>{label}</h1></div>}
 
@@ -49,10 +39,10 @@ const fonts = pro
       </div></section>
     )}
 
-    {(page === 'claims' || (home && pro)) && (
+    {page === 'claims' && (
       <section><div class="container">
-        <h2>{home ? 'When you need to claim' : 'What to do'}</h2>
-        <ol class:list={['steps', { timeline: pro }]}>{b.claim.map(([n, d]) => <li data-rise><h3>{n}</h3><p>{d}</p></li>)}</ol>
+        <h2>What to do</h2>
+        <ol class="steps">{b.claim.map(([n, d]) => <li data-rise><h3>{n}</h3><p>{d}</p></li>)}</ol>
         {page === 'claims' && <p class="actions"><a class="btn" href="#main" data-demo="WhatsApp would open here with a claim message.">Report a claim</a></p>}
         {page === 'claims' && <p role="status" data-status></p>}
       </div></section>
@@ -64,30 +54,6 @@ const fonts = pro
         <div class="map" data-rise>Your team photo goes here</div>
         <div class="map" data-rise>Your certificate goes here</div>
         <div class="map" data-rise>Your office photo goes here</div>
-      </div></section>
-    )}
-
-    {home && pro && (
-      <section class="band" id="quote"><div class="container split">
-        <div><h2>Get a quote</h2><p class="lead">Three short steps. We reply with options side by side.</p></div>
-        <form class="form stepper" data-demo="Demo only: nothing was sent.">
-          <fieldset><legend>What do you want to insure?</legend>
-            <div class="choices">{b.services.map(([n], i) => <label><input type="radio" name="kind" value={n} checked={i === 0} />{n}</label>)}</div>
-          </fieldset>
-          <fieldset><legend>Tell us a little</legend>
-            <label>What should we know?<textarea name="details" rows="3" required></textarea></label>
-          </fieldset>
-          <fieldset><legend>How do we reach you?</legend>
-            <label>Name<input name="name" autocomplete="name" required /></label>
-            <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
-          </fieldset>
-          <div class="stepper__nav">
-            <button type="button" class="back" hidden>Back</button>
-            <button type="button" class="btn next" hidden>Next</button>
-            <button type="submit" class="btn send">Send request</button>
-          </div>
-          <p role="status" data-status></p>
-        </form>
       </div></section>
     )}
 

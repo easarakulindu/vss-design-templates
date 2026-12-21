@@ -2,7 +2,7 @@ export const samples = [
   { slug: 'restaurant-standard', name: 'Restaurant, standard', line: '6 pages, warm layout.', price: 80000, why: 'Ready layout, gallery, map and Google setup.' },
   { slug: 'restaurant-premium', name: 'Restaurant, premium', line: '6 pages, animated.', price: 160000, why: 'Custom design, booking form, writing help, self-editing.' },
   { slug: 'insurance-standard', name: 'Insurance brokerage, standard', line: '6 pages, calm and clear.', price: 90000, why: 'Adds claims guidance and more detailed writing.' },
-  { slug: 'insurance-premium', name: 'Insurance brokerage, premium', line: '6 pages, custom layout.', price: 180000, why: 'Step-by-step quote request and claims timeline.' },
+  { slug: 'insurance-premium', name: 'Insurance brokerage, premium', line: '6 pages, custom layout.', price: 180000, why: 'Step-by-step quote request and a claim story told as a chat.' },
   { slug: 'institute-standard', name: 'Workshop institute, standard', line: '6 pages, bright.', price: 100000, why: 'Adds course listings and course detail pages.' },
   { slug: 'institute-premium', name: 'Workshop institute, premium', line: '6 pages, animated.', price: 200000, why: 'Course filter, schedule, registration and learning path.' },
 ];

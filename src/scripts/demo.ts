@@ -30,32 +30,3 @@ if (!location.search.includes('still')) gsap.matchMedia().add('(prefers-reduced-
     gsap.from(el, { opacity: 0, y: premium ? 48 : 0, duration: premium ? 0.9 : 0.5, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 95%' } }));
 });
 
-// Quote request shown one step at a time. Without script all steps are visible.
-const stepper = document.querySelector<HTMLFormElement>('.stepper');
-if (stepper) {
-  const sets = [...stepper.querySelectorAll('fieldset')];
-  const [back, next, send] = ['.back', '.next', '.send'].map((s) => stepper.querySelector<HTMLButtonElement>(s)!);
-  let at = 0;
-  const show = () => {
-    sets.forEach((f, i) => (f.hidden = i !== at));
-    back.hidden = at === 0;
-    next.hidden = at === sets.length - 1;
-    send.hidden = !next.hidden;
-  };
-  const forward = () => {
-    if (![...sets[at].querySelectorAll<HTMLInputElement>('input, textarea')].every((el) => el.reportValidity())) return;
-    at++; show();
-  };
-  next.addEventListener('click', forward);
-  back.addEventListener('click', () => { at--; show(); });
-  stepper.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !next.hidden && (e.target as Element).tagName === 'INPUT') { e.preventDefault(); forward(); } });
-  show();
-}
-
-// The claims timeline line draws itself as you scroll.
-if (document.querySelector('.timeline') && !location.search.includes('still')) gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-  gsap.registerPlugin(ScrollTrigger);
-  const line = document.querySelector<HTMLElement>('.timeline')!;
-  line.classList.add('draws');
-  gsap.fromTo(line, { '--draw': 0 }, { '--draw': 1, ease: 'none', scrollTrigger: { trigger: line, start: 'top 80%', end: 'bottom 60%', scrub: true } });
-});

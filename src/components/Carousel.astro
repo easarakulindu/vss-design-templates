@@ -21,7 +21,7 @@ const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
           <li class:list={['slide', { 'is-active': i === 0 }]} aria-label={`${i + 1} of ${n}`}>
             <figure class="slide__shot">
               {s.slug
-                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><img class="cover" src={`/shots/${s.slug}.jpg`} alt="" width="1440" height="900" /></a>
+                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><img class="cover" src={`/shots/${s.slug}.jpg?v=2`} alt="" width="1440" height="900" /></a>
                 : <span class="slide__soon">{s.name}<small>Coming soon</small></span>}
             </figure>
             <div class="slide__info">
@@ -38,7 +38,7 @@ const pos = (i, at) => ((i - at + 1 + n) % n) - 1;
         <div class="thumbs__track">
           {samples.map((s, i) => (
             <button type="button" class="thumb" data-go={i} data-pos={pos(i, 0)} aria-label={`Show ${s.name}`}>
-              {s.slug ? <img class="cover" src={`/shots/${s.slug}.jpg`} alt="" width="1440" height="900" /> : <span>{s.name}</span>}
+              {s.slug ? <img class="cover" src={`/shots/${s.slug}.jpg?v=2`} alt="" width="1440" height="900" /> : <span>{s.name}</span>}
               <i class="thumb__progress"></i>
             </button>
           ))}

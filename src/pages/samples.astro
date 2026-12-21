@@ -15,7 +15,7 @@ import '../styles/home.css';
         <h1>All samples</h1>
         <Offer />
         <ul class="grid grid--wide">
-          {samples.map((s) => <li>{s.slug ? <a href={`/${s.slug}`}><figure><img class="cover" src={`/shots/${s.slug}.jpg`} alt="" width="1440" height="900" /></figure><h3>{s.name}</h3></a> : <><figure class="soon">Coming soon</figure><h3>{s.name}</h3></>}<p>{s.line}</p><Price price={s.price} why={s.why} /></li>)}
+          {samples.map((s) => <li>{s.slug ? <a href={`/${s.slug}`}><figure><img class="cover" src={`/shots/${s.slug}.jpg?v=2`} alt="" width="1440" height="900" /></figure><h3>{s.name}</h3></a> : <><figure class="soon">Coming soon</figure><h3>{s.name}</h3></>}<p>{s.line}</p><Price price={s.price} why={s.why} /></li>)}
         </ul>
       </div>
     </section>
