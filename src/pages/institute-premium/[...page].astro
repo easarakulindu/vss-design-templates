@@ -1,0 +1,8 @@
+---
+import InstitutePremium from '../../components/InstitutePremium.astro';
+import { INSTITUTE_PAGES } from '../../data/pages.js';
+export function getStaticPaths() {
+  return INSTITUTE_PAGES.map(([p]) => ({ params: { page: p || undefined } }));
+}
+---
+<InstitutePremium page={Astro.params.page} />

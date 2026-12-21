@@ -1,0 +1,30 @@
+---
+// What a visitor needs to hear before trusting a studio: how it runs, what follows, who does it.
+// Teammates stay unnamed until they have agreed.
+const steps = [
+  ['Pick', 'Tick what you like on this page and send it on WhatsApp or email.'],
+  ['Design', 'We design your pages. You get 3 revisions, each one combined list of changes.'],
+  ['Build', 'Standard takes about 2 weeks, premium 3 to 4 weeks, counted from when we have your text and photos.'],
+  ['Support', 'Free support for 3 months with standard and 6 months with premium.'],
+];
+const others = ['Full-stack developer', 'Full-stack and mobile developer', 'Business analyst and junior developer', 'Network specialist, on network projects'];
+---
+<section id="how" class="light">
+  <div class="container">
+    <h2>How your project runs</h2>
+    <ol class="steps">{steps.map(([n, d]) => <li><h3>{n}</h3><p>{d}</p></li>)}</ol>
+    <p class="promise">Free support covers bug fixes and up to 2 small changes a month, such as new text or photos. New pages and features cost extra.</p>
+  </div>
+</section>
+<section id="team">
+  <div class="container">
+    <h2>Who builds it</h2>
+    <ul class="team">
+      <li class="team__lead">
+        <img src="/team/easara.webp" alt="Easara Kulindu" width="640" height="640" loading="lazy" />
+        <div><h3>Easara Kulindu</h3><p>Founder and CEO</p><p>Full-stack and AI/ML developer</p></div>
+      </li>
+      {others.map((role) => <li class="team__open"><span aria-hidden="true"></span><h3>Teammate</h3><p>{role}</p></li>)}
+    </ul>
+  </div>
+</section>

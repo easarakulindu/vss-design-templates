@@ -1,0 +1,10 @@
+---
+import { site } from '../site.js';
+const { name, credits } = Astro.props;
+---
+<footer class="foot">
+  <div class="container">
+    <p>{name} is a made-up business. Demo site by {site.name}. <a href="/#samples">All designs</a></p>
+    <p>Photographs: {credits.map(([who, url], i) => <>{i > 0 && ', '}<a href={url}>{who}</a></>)}</p>
+  </div>
+</footer>

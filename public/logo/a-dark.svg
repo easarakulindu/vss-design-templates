@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 2 92 92"><title>VSS</title>
+<defs>
+<linearGradient id="back" x1="8" y1="18" x2="44" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e8f1ff"/><stop offset="1" stop-color="#7f9bd6"/></linearGradient>
+<linearGradient id="front" x1="90" y1="6" x2="36" y2="87" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19e3ff"/><stop offset="1" stop-color="#1458f5"/></linearGradient>
+</defs>
+<path fill="url(#back)" d="M6 24 12 18H28L50 68 36 87Z"/>
+<path fill="url(#front)" d="M35 87 66 26 55 21 90 6 87 47 77 36 51 87Z"/>
+<path fill="url(#front)" d="M56 87 74 52 75.5 57.5 60.5 87Z"/>
+</svg>

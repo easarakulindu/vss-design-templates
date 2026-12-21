@@ -1,0 +1,4 @@
+---
+import { site } from '../site.js';
+---
+{site.offers.map((o) => <p class="offer" data-from={o.from} data-until={o.until}>{o.name}: {o.percent}% off until {o.untilText}.</p>)}

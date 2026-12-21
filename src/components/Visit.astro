@@ -1,0 +1,11 @@
+---
+// Address, hours and a map placeholder, used on every contact page.
+const { b } = Astro.props;
+---
+<div>
+  <h2>Visit us</h2>
+  <p class="lead">{b.address}</p>
+  <p class="actions"><a href="#main" data-demo="This would call the office.">Call {b.phone}</a><a href="#main" data-demo="Your email app would open here.">{b.email}</a></p>
+  <dl class="hours">{b.hours.map(([d, h]) => <><dt>{d}</dt><dd>{h}</dd></>)}</dl>
+  <div class="map">Your map appears here</div>
+</div>

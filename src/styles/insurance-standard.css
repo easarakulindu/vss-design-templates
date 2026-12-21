@@ -1,0 +1,15 @@
+/* Hallmark · shape: service page · genre: editorial · theme: custom calm teal · job: enquire · v2.0.0 */
+@import url("./pages.css");
+:root {
+  --color-paper: oklch(98% 0.005 220); --color-paper-2: oklch(94% 0.018 220); --color-ink: oklch(25% 0.04 240); --color-muted: oklch(47% 0.03 235);
+  --color-rule: oklch(86% 0.02 225); --color-accent: oklch(44% 0.09 215); --color-accent-ink: oklch(98% 0.005 220); --color-focus: oklch(44% 0.09 215);
+  --font-display: "Source Serif 4", Georgia, serif; --font-body: "Source Sans 3", system-ui, sans-serif; --display-weight: 600; --tracking-display: -0.01em; --radius-pill: 6px;
+}
+.intro-band { background: var(--color-paper-2); padding-block: var(--space-3xl); }
+.intro-band .lead { margin-top: var(--space-lg); }
+.cover-list { list-style: none; padding: 0; margin-bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.cover-list li { padding: var(--space-lg); border: 1px solid var(--color-rule); border-top: 4px solid var(--color-accent); }
+.cover-list p { margin-top: var(--space-sm); }
+.steps { padding-left: var(--space-lg); margin-bottom: 0; }
+.steps li { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+@media (max-width: 60rem) { .cover-list { grid-template-columns: minmax(0, 1fr); } }

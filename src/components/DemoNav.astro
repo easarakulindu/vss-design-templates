@@ -1,0 +1,9 @@
+---
+const { name, root, pages, page, over = false } = Astro.props;
+---
+<header class={over ? 'over' : ''}>
+  <div class="container nav">
+    <a class="wordmark" href={root}>{name}</a>
+    <nav aria-label="Main"><ul>{pages.slice(1).map(([p, n]) => <li><a href={`${root}/${p}`} aria-current={p === page ? 'page' : undefined}>{n}</a></li>)}</ul></nav>
+  </div>
+</header>

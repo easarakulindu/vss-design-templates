@@ -1,0 +1,41 @@
+---
+---
+<!-- Decides before first paint whether to play the colouring-in intro, so colour never flashes first. -->
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('story-on');
+    if (!sessionStorage.getItem('intro-seen')) document.documentElement.classList.add('intro');
+  }
+</script>
+<div class="story">
+  <div class="hero">
+    <div class="hero__art" role="img" aria-label="Drawing of the five-person VSS team at work in their studio at night, then cheering as the fifth turns round and smiles">
+      <img class="hero__line" src="/hero/line.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+      <canvas class="hero__ascii"></canvas>
+      <img class="hero__color" src="/hero/color.webp" alt="" width="1920" height="1080" />
+      <canvas class="hero__swap"></canvas>
+      <img class="hero__cheer" src="/hero/cheer.webp" alt="" width="1920" height="1080" />
+    </div>
+    <div class="container hero__copy hero__copy--work">
+      <h1><span><i>Imagine it.</i> <i>Pick it.</i></span> <span class="hero__hot">We’ll build it.</span></h1>
+      <div class="hero__side">
+        <p class="lead">Browse website designs and choose the one that feels like you.</p>
+      </div>
+    </div>
+    <div class="container hero__copy hero__copy--cheer" aria-hidden="true">
+      <p class="hero__news"><span>You brought us</span> <span class="hero__hot">a project!</span></p>
+      <div class="hero__side">
+        <p class="lead">Let’s start, shall we?</p>
+        <a class="btn" href="#samples">See samples</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Without scrolling effects (reduced motion or no script) the second picture is an ordinary section. -->
+<section class="news">
+  <div class="container"><h2>You brought us a project!</h2><p class="lead">Let’s start, shall we?</p><a class="btn" href="#samples">See samples</a></div>
+  <img src="/hero/cheer.webp" alt="The team cheering in the studio" width="1920" height="1080" loading="lazy" />
+</section>
+<script>
+  import '../scripts/hero';
+</script>

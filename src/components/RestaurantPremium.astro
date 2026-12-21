@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoFoot from './DemoFoot.astro';
+import Visit from './Visit.astro';
+import { r } from '../data/restaurant.js';
+import { RESTAURANT_PAGES as PAGES } from '../data/pages.js';
+import '../styles/restaurant-premium.css';
+
+const { page = '' } = Astro.props;
+const root = '/restaurant-premium';
+const home = page === '';
+const label = PAGES.find(([p]) => p === page)[1];
+const fonts = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Franklin:wght@400;500;600&display=swap';
+const price = Object.fromEntries(r.menu.map(([n, , p]) => [n, p]));
+const plates = [['Clay oven flatbread', 'flatbread'], ['Seafood pan rice', 'paella'], ['Oak-fired pizza', 'pizza'], ['Poached pear', 'pear']];
+const booking = [['day', 'Which day?', ['Tonight', 'Friday', 'Saturday']], ['guests', 'How many?', ['2', '4', '6']], ['time', 'What time?', ['18:00', '19:30', '21:00']]];
+const credits = [...r.credits,
+  ['Lombroso, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Pizza_Margherita_().JPG'],
+  ['Shisma, CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Flatbread_on_counter_2.jpg'],
+  ['Véronique Pagnier, public domain', 'https://commons.wikimedia.org/wiki/File:Poire_au_vin.JPG']];
+---
+<Base title={`${label}: ${r.name} (premium demo)`} description={r.line} fonts={fonts}>
+  <div class="res-pro">
+    <header class="mast container">
+      <a class="mast__name" href={root}>{r.name}</a>
+      <nav aria-label="Main"><ul>{PAGES.slice(1).map(([p, n]) => <li><a href={`${root}/${p}`} aria-current={p === page ? 'page' : undefined}>{n}</a></li>)}</ul></nav>
+    </header>
+    <main id="main">
+      {home && (
+        <>
+          <div class="container fire">
+            <h1>{r.headline}</h1>
+            <div class="fire__stage">
+              <span class="fire__word" aria-hidden="true">FIRE</span>
+              <img class="fire__dish" src="/photos/dish-pizza.webp" alt="A wood-fired pizza with tomato, mozzarella and basil on a board" width="960" height="578" fetchpriority="high" />
+            </div>
+            <p class="lead">{r.line} Plates from 6 to 28.</p>
+            <p class="actions"><a class="btn" href="#book">Book a table</a></p>
+          </div>
+
+          <section class="reel" style={`--n:${plates.length}`}>
+            <div class="reel__stage">
+              <h2 class="pro-head">From the fire</h2>
+              <ul class="reel__list">
+                {plates.map(([n, f]) => <li><img src={`/photos/dish-${f}.webp`} alt="" loading="lazy" /><h3>{n}</h3><p>{price[n]}</p></li>)}
+              </ul>
+              <p class="actions"><a href={`${root}/menu`}>See the whole menu</a></p>
+            </div>
+          </section>
+        </>
+      )}
+
+      {!home && <div class="container page-head"><h1>{label}</h1></div>}
+
+      {(home || page === 'menu') && (
+        <section><div class="container">
+          {home && <h2 class="pro-head">What it costs</h2>}
+          {!home && <div class="tabs" role="group" aria-label="Filter the menu">{['All', 'Start', 'Main', 'Sweet'].map((k, i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}</div>}
+          <ul class="carte">{r.menu.map(([n, d, p], i) => <li data-rise data-item={r.kinds[i]}><h3>{n}</h3><span>{p}</span><p>{d}</p></li>)}</ul>
+          <p class="note">Allergies and diets: <span class="slot">what your kitchen can do</span></p>
+        </div></section>
+      )}
+
+      {(home || page === 'about') && (
+        <section><div class="container duo">
+          <figure class="arch" data-rise><img class="cover" src="/photos/oven.jpg" alt={r.photos[0][1]} loading="lazy" /></figure>
+          <div data-rise><h2 class="pro-head">Cooked over oak</h2><p class="lead">{r.about}</p><p class="note">Who cooks: <span class="slot">your chef's name and face</span></p></div>
+        </div></section>
+      )}
+
+      {page === 'gallery' && (
+        <section><div class="container photos">
+          {r.photos.map(([f, alt]) => <figure data-rise><img class="cover" src={`/photos/${f}.jpg`} alt={alt} loading="lazy" /></figure>)}
+        </div></section>
+      )}
+
+      {(home || page === 'booking') && (
+        <section id="book"><div class="container">
+          {home && <h2 class="pro-head centred">Book a table</h2>}
+          <form class="ticket" data-demo="Demo only: nothing was sent.">
+            <div class="ticket__main">
+              {booking.map(([key, label, options]) => (
+                <fieldset><legend>{label}</legend>{options.map((o, i) => <label><input type="radio" name={key} value={o} checked={i === 0} />{o}</label>)}</fieldset>
+              ))}
+            </div>
+            <div class="ticket__stub">
+              <label>Name<input name="name" autocomplete="name" required /></label>
+              <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+              <button class="btn" type="submit">Request table</button>
+              <p role="status" data-status></p>
+            </div>
+          </form>
+          <p class="note centred">We confirm within <span class="slot">your reply time</span>. Nothing is paid now.</p>
+        </div></section>
+      )}
+
+      {home && (
+        <section><div class="container"><h2 class="pro-head">Before you come</h2>
+          <dl class="hours">{r.hours.map(([d, h]) => <><dt>{d}</dt><dd>{h}</dd></>)}</dl>
+          <p class="note">{r.address}. Parking: <span class="slot">where to park</span></p>
+          <p class="review slot">A real guest's review goes here, once you have one.</p>
+        </div></section>
+      )}
+
+      {page === 'contact' && <section><div class="container"><Visit b={r} /><p role="status" data-status></p></div></section>}
+    </main>
+    <DemoFoot name={r.name} credits={credits} />
+  </div>
+  <script>
+    import '../scripts/demo';
+    // The plates travel sideways along a curve as you scroll. Without this they simply sit in a row.
+    const reel = document.querySelector<HTMLElement>('.reel');
+    if (reel && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('still')) {
+      reel.classList.add('is-live');
+      const plates = [...reel.querySelectorAll<HTMLElement>('.reel__list li')];
+      const dish = document.querySelector<HTMLElement>('.fire__dish');
+      const move = () => {
+        const p = Math.min(1, Math.max(0, -reel.getBoundingClientRect().top / (reel.offsetHeight - innerHeight)));
+        const gap = Math.min(innerWidth * 0.72, 380);
+        plates.forEach((li, i) => {
+          const d = i - p * (plates.length - 1);
+          li.style.transform = `translate(-50%, 0) translate(${d * gap}px, ${d * d * 60}px) rotate(${d * 9}deg) scale(${Math.max(0.6, 1 - Math.abs(d) * 0.18)})`;
+          li.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
+        });
+        if (dish) dish.style.transform = `translateY(${scrollY * 0.12}px) rotate(${scrollY * 0.03}deg)`;
+      };
+      addEventListener('scroll', move, { passive: true });
+      addEventListener('resize', move);
+      move();
+    }
+  </script>
+</Base>
