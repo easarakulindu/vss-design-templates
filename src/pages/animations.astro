@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Brand from '../components/Brand.astro';
 import Motion from '../components/Motion.astro';
+import Else from '../components/Else.astro';
 import PremiumNote from '../components/PremiumNote.astro';
 import { site } from '../site.js';
 import { motions } from '../data/showcase.js';
@@ -22,6 +23,7 @@ import '../styles/motions.css';
           <button type="button" data-sift="premium" aria-pressed="false">Premium</button>
         </div>
         <ul class="grid grid--three">{motions.map((m) => <li data-tier={m[3] ?? 'any'}><Motion m={m} /></li>)}</ul>
+        <Else group="Animations" such="snow falling in December" />
       </div>
     </section>
   </main>
@@ -30,10 +32,12 @@ import '../styles/motions.css';
   <script>
     import '../scripts/picks';
     import '../scripts/motions';
+    import { arrive } from '../scripts/arrive';
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sift]')];
     buttons.forEach((b) => b.addEventListener('click', () => {
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       document.querySelectorAll<HTMLElement>('[data-tier]').forEach((li) => (li.hidden = b.dataset.sift !== 'all' && li.dataset.tier !== b.dataset.sift));
+      arrive([...document.querySelectorAll<HTMLElement>('[data-tier]:not([hidden])')].filter((li) => li.getBoundingClientRect().top < innerHeight));
     }));
   </script>
 </Base>

@@ -1,0 +1,8 @@
+---
+// "Something else": a tick and a line to say what. Typing ticks it. `group` is the heading it goes under in the message.
+const { group, such } = Astro.props;
+---
+<div class="else" data-else={group}>
+  <label class="want"><input type="checkbox" /> Something else<span class="visually-hidden"> for {group.toLowerCase()}</span></label>
+  <input type="text" maxlength="140" placeholder={`Such as ${such}`} aria-label={`Describe what else you want for ${group.toLowerCase()}`} />
+</div>

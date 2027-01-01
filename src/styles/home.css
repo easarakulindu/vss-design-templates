@@ -369,3 +369,16 @@ html { scroll-padding-top: 6rem; }
 /* softer corners everywhere: easier on the eye */
 figure, .stage, .team :is(img, span), .news img { border-radius: var(--radius-card); }
 .replay { border-radius: var(--radius-pill); }
+
+/* entrances: scripts/arrive.ts plays them, these only hold things back until then */
+@media (prefers-reduced-motion: no-preference) {
+  .is-waiting { opacity: 0; }
+  .story-on .hero__copy--work :is(h1 i, h1 .hero__hot, .hero__side) { animation: step-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .story-on .hero__copy--work h1 i + i { animation-delay: 140ms; } .story-on .hero__copy--work h1 .hero__hot { animation-delay: 280ms; } .story-on .hero__copy--work .hero__side { animation-delay: 440ms; }
+  .want input:checked { animation: tick 320ms var(--ease-out); }
+  .chips .is-new { animation: step-in 420ms var(--ease-out) backwards; }
+}
+@media (min-aspect-ratio: 501/400) { .hero h1 i { display: inline-block; } }
+@media print { .is-waiting { opacity: 1; } }
+@keyframes step-in { from { opacity: 0; translate: 0 20px; } }
+@keyframes tick { 45% { scale: 1.3; } }

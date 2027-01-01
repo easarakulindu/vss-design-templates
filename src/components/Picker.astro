@@ -2,6 +2,7 @@
 // One sample site in the middle, a carousel of choices under it. Choosing changes the site.
 import Want from './Want.astro';
 import Crown from './Crown.astro';
+import Else from './Else.astro';
 const { id, kind, title, lead, items, noun, class: cls } = Astro.props;
 ---
 <section id={id} class:list={['picker', cls]} data-picker={kind}>
@@ -34,5 +35,6 @@ const { id, kind, title, lead, items, noun, class: cls } = Astro.props;
         </button>
       ))}
     </div>
+    {kind === 'layout' ? <Else group="Layouts" such="a menu down the side" /> : <Else group="Design styles" such="retro or hand-drawn" />}
   </div>
 </section>

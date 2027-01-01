@@ -14,6 +14,7 @@ import { e as institute } from '../data/institute.js';
 const photoCredits = [...restaurant.credits, institute.credits[2], ['Luc Viatour, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:02-Meduses-Chrysaora_fuscescens-Nausicaa-07-2024-Luc-Viatour.jpg']];
 import Motion from '../components/Motion.astro';
 import Crown from '../components/Crown.astro';
+import Else from '../components/Else.astro';
 import PremiumNote from '../components/PremiumNote.astro';
 import { layouts, looks, motions, motionsOnHome, addons } from '../data/showcase.js';
 import '../styles/home.css';
@@ -59,6 +60,7 @@ import '../styles/home-phone.css';
         <a class="btn" href="/animations">Show all {motions.length} animations</a>
         <p data-motion-count aria-live="polite"></p>
       </div>
+      <div class="container"><Else group="Animations" such="snow falling in December" /></div>
     </section>
 
     <section id="addons">
@@ -71,6 +73,7 @@ import '../styles/home-phone.css';
             <ul>{items.map(([n, d, soon]) => <li><h4>{n}</h4><p>{d}</p>{soon ? <span class="extras__soon">Coming soon</span> : <Want item={n} />}</li>)}</ul>
           </div>
         ))}
+        <Else group="Add-ons" such="a loyalty card for regulars" />
       </div>
     </section>
 
@@ -105,6 +108,7 @@ import '../styles/home-phone.css';
     import '../scripts/picks';
     import '../scripts/motions';
     import '../scripts/wall';
+    import '../scripts/arrive';
     // The menu stays out of the way until the visitor starts scrolling.
     const head = document.querySelector('.nav--hero')!;
     const peek = () => head.classList.toggle('is-away', scrollY < 40);
