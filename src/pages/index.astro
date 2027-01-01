@@ -12,10 +12,14 @@ import { site } from '../site.js';
 import { r as restaurant } from '../data/restaurant.js';
 import { e as institute } from '../data/institute.js';
 const photoCredits = [...restaurant.credits, institute.credits[2], ['Luc Viatour, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:02-Meduses-Chrysaora_fuscescens-Nausicaa-07-2024-Luc-Viatour.jpg']];
-import { layouts, looks, motions, addons } from '../data/showcase.js';
+import Motion from '../components/Motion.astro';
+import Crown from '../components/Crown.astro';
+import PremiumNote from '../components/PremiumNote.astro';
+import { layouts, looks, motions, motionsOnHome, addons } from '../data/showcase.js';
 import '../styles/home.css';
 import '../styles/picker.css';
 import '../styles/scenes.css';
+import '../styles/motions.css';
 import '../styles/home-phone.css';
 ---
 <Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&family=Newsreader:opsz,wght@6..72,400..600&family=Fredoka:wght@400..600&family=Archivo+Black&display=swap">
@@ -36,25 +40,37 @@ import '../styles/home-phone.css';
     <Picker id="looks" class="light" kind="look" noun="style" title="Design aesthetics" lead="How your page feels. Each style on a site it suits." items={looks}><Scenes /></Picker>
 
     <section id="motion" class="band">
-      <div class="container">
-        <h2>Animations</h2>
-        <p class="lead">Watch each effect, then pick your favourites.</p>
-        <ul class="grid grid--three swipe">
-          {motions.map(([k, n, d]) => (
-            <li>
-              <div class={`stage stage--${k}`} aria-hidden="true"><b></b><b></b><b></b></div>
-              <h3>{n}</h3><p>{d}</p>
-              <div class="row"><Want item={`${n} animation`} /><button type="button" class="replay">Replay<span class="visually-hidden">: {n}</span></button></div>
-            </li>
-          ))}
-        </ul>
+      <div class="container wall__head">
+        <div>
+          <h2>Animations</h2>
+          <p class="lead">Turn the wall, then tick the ones you like.</p>
+        </div>
+        <PremiumNote />
+      </div>
+      <div class="wall" data-wall role="group" aria-label="Animations">
+        <ul>{motions.slice(0, motionsOnHome).map((m) => <li><Motion m={m} /></li>)}</ul>
+      </div>
+      <div class="container wall__bar">
+        <div class="picker__tools wall__tools">
+          <button type="button" data-step="-1" aria-label="Previous animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" data-hold aria-pressed="false">Pause</button>
+          <button type="button" data-step="1" aria-label="Next animation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+        <a class="btn" href="/animations">Show all {motions.length} animations</a>
+        <p data-motion-count aria-live="polite"></p>
       </div>
     </section>
 
     <section id="addons">
       <div class="container">
         <h2>Add-ons</h2>
-        <ul class="rows">{addons.map(([n, d]) => <li><h3>{n}</h3><p>{d}</p><Want item={n} /></li>)}</ul>
+        <p class="lead">Extras for any design. Each one costs extra. Tick what you need and we will send you a price.</p>
+        {addons.map(([group, about, items]) => (
+          <div class="extras">
+            <div class="extras__head"><h3>{group}</h3><p>{about}</p></div>
+            <ul>{items.map(([n, d, soon]) => <li><h4>{n}</h4><p>{d}</p>{soon ? <span class="extras__soon">Coming soon</span> : <Want item={n} />}</li>)}</ul>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -62,6 +78,21 @@ import '../styles/home-phone.css';
       <div class="container">
         <h2>Tell us what you picked</h2>
         <p class="lead" data-picks aria-live="polite">Tick "I want this" on anything you like.</p>
+        <ul class="chips" data-chips></ul>
+        <form class="who" data-who>
+          <fieldset class="package">
+            <legend>Which package?</legend>
+            {[['Standard', 'A ready layout with your words and pictures.'], ['Premium', 'Designed just for you, premium animations included.'], ['Not sure yet', 'We help you choose.']].map(([p, about]) => (
+              <label><input type="radio" name="Package" value={p} checked={p === 'Not sure yet'} /><span><b>{p === 'Premium' && <Crown />}{p}</b>{about}</span></label>
+            ))}
+            <p data-extra aria-live="polite"></p>
+          </fieldset>
+          <label>Your name<input name="Name" autocomplete="name" required /></label>
+          <label>Company name<input name="Company" autocomplete="organization" required /></label>
+          <label>Phone number<input name="Phone" type="tel" autocomplete="tel" pattern="[0-9+\(\) \-]{7,20}" title="A phone number, such as 071 234 5678" required /></label>
+          <label>Email<input name="Email" type="email" autocomplete="email" required /></label>
+        </form>
+        <p class="who__note">These go only into the message you send us.</p>
         <div class="actions">
           <a class="btn" data-send="whatsapp" data-to={site.whatsapp} href={`https://wa.me/${site.whatsapp}`}>Send on WhatsApp</a>
           <a class="btn" data-send="email" data-to={site.email} href={`mailto:${site.email}`}>Send by email</a>
@@ -71,7 +102,9 @@ import '../styles/home-phone.css';
   </main>
   <footer class="container foot"><p>{site.name}. Sample businesses shown here are made up.</p><p>Photos in the previews: {photoCredits.map(([who, url], i) => <>{i > 0 && '; '}<a href={url}>{who}</a></>)}. Photo of Sasun Nethsilu: Thamod Rodrigo, Behance.lk.</p></footer>
   <script>
-    import '../scripts/home';
+    import '../scripts/picks';
+    import '../scripts/motions';
+    import '../scripts/wall';
     // The menu stays out of the way until the visitor starts scrolling.
     const head = document.querySelector('.nav--hero')!;
     const peek = () => head.classList.toggle('is-away', scrollY < 40);

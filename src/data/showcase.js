@@ -26,8 +26,8 @@ export const layouts = [
 ];
 export const looks = [
   ['minimal', 'Minimal', 'Only what is needed. Suits furniture, architects and studios.'],
-  ['glass', 'Glassmorphism', 'Glass that bends or blurs what is behind it. Suits attractions, music and launches.',
-    [['prism', 'Prism'], ['frost', 'Frosted'], ['crystal', 'Clear'], ['dome', 'Dome'], ['ribbed', 'Ribbed']]],
+  ['glass', 'Glassmorphism', 'Frosted glass fits any site. Kinds with a crown come with a premium site and cost extra on a standard one.',
+    [['frost', 'Frosted'], ['prism', 'Prism', 'premium'], ['crystal', 'Clear', 'premium'], ['dome', 'Dome', 'premium'], ['ribbed', 'Ribbed', 'premium']]],
   ['brutal', 'Neubrutalism', 'Thick outlines and loud colour. Suits workshops, festivals and streetwear.'],
   ['neu', 'Neumorphism', 'Soft shapes pressed from one sheet. Suits control panels and gadgets.'],
   ['dark', 'Dark gradient', 'Deep colour with a glow. Suits software and technology.'],
@@ -37,7 +37,23 @@ export const looks = [
   ['luxury', 'Dark luxury', 'Near-black with thin gold. Suits fine dining, hotels and jewellery.'],
   ['pastel', 'Soft pastel', 'Gentle, friendly colours. Suits sweet shops, florists and baby shops.'],
 ];
+// What makes an animation premium: it is made for that one client. It needs their own 3D, drawing, logo or matched pictures,
+// or tuning by hand for their page. Anything that works on any page as it is, is not premium.
 export const motions = [
+  ['zoom', 'Camera zoom', 'The view flies in to a detail, then back out.', 'premium'],
+  ['marker', 'Highlighter', 'The words that matter get marked.'],
+  ['turn', '3D turntable', 'Your product in 3D. Visitors turn it round.', 'premium'],
+  ['curtain', 'Photo reveal', 'A curtain slides off a picture.'],
+  ['apart', 'Exploded view', 'Your product comes apart to show what is inside.', 'premium'],
+  ['sketch', 'Sketch to colour', 'A drawing of your place colours itself in.', 'premium'],
+  ['stack', 'Stacking cards', 'Cards pile up as you scroll.'],
+  ['pieces', 'Logo from pieces', 'Hundreds of pieces fly together into your logo.', 'premium'],
+  ['type', 'Typing', 'A sentence types itself out.'],
+  ['glass', 'Liquid glass', 'A drop of glass bends the picture under it.', 'premium'],
+  ['lights', 'Lights on', 'A picture changes mood as you watch.', 'premium'],
+  ['draw', 'Line drawing', 'Your building or product draws itself, line by line.', 'premium'],
+  ['spot', 'Spotlight', 'Light follows your pointer and shows what is there.'],
+  ['morph', 'Shape change', 'One shape melts into another.'],
   ['reveal', 'Scroll reveal', 'Content rises in.'],
   ['parallax', 'Parallax', 'Layered depth.'],
   ['hero', 'Animated hero', 'Headline slides in.'],
@@ -48,8 +64,33 @@ export const motions = [
   ['marquee', 'Scrolling ticker', 'A line of items glides across.'],
   ['count', 'Counting numbers', 'Figures count up when seen.'],
 ];
+export const motionsOnHome = 12; // the first ones go on the home page, the rest wait on /animations
 export const addons = [
-  ['Online payments', 'Take payments on your site.'],
-  ['Customer logins', 'A private area for your customers.'],
-  ['Hosting and domain', 'We keep your site online and your name renewed.'],
+  ['AI', 'Software that answers, sorts and suggests, set up with your own information.', [
+    ['AI chat assistant', 'Answers common questions day and night, and passes the rest to you.'],
+    ['AI guide to the right choice', 'Asks a few questions, then suggests the product or service that fits.'],
+    ['AI search', 'Visitors ask in their own words and find the right page.'],
+    ['AI enquiry helper', 'Sorts new messages and drafts replies for you to approve.'],
+    ['AI form and invoice reader', 'Takes the details out of documents, ready for you to check.'],
+    ['AI writing helper', 'Drafts descriptions and posts in your style. You approve them.'],
+  ]],
+  ['Selling and booking', 'Let customers finish the job on your site.', [
+    ['Online payments', 'Take payments on your site.'],
+    ['Online shop', 'Products, basket, orders and stock.'],
+    ['Bookings and reminders', 'Customers choose a free time and get a reminder.'],
+    ['Customer logins', 'A private area for your customers.'],
+  ]],
+  ['Reaching people', 'Help the right people find you and stay in touch.', [
+    ['Sinhala and Tamil versions', 'Your site in the languages your customers read.'],
+    ['WhatsApp updates', 'Send order and booking news where people see it.'],
+    ['Search growth', 'Regular work on your pages so people can find them on Google.'],
+    ['Visitor report', 'See how many people visit your site and what they look at.'],
+    ['VSS Unfold', 'A newsletter that sums up what people say about you on review sites. Has its own subscription.', 'soon'],
+  ]],
+  ['Running it', 'The parts behind the site, looked after.', [
+    ['Hosting and domain', 'We set it up and look after it. You pay the hosting and domain costs.'],
+    ['Edit it yourself', 'Change words, prices and photos without calling us.'],
+    ['Business email', 'Addresses that end in your own name.'],
+    ['Mobile app', 'The same service as an app on your customers’ phones.'],
+  ]],
 ];

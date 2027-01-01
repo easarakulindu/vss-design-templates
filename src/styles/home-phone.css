@@ -38,14 +38,11 @@
   .picker__info .want { padding-right: var(--space-sm); font-weight: 500; }
   .picker__tools { position: absolute; right: 0; bottom: 0; } .picker__tools [data-hold] { min-width: 4.5rem; }
 
-  /* animations: swipe along a row instead of scrolling past nine big cards */
-  .swipe.grid--three { position: relative; display: flex; gap: var(--space-md); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
-  .swipe.grid--three > li { flex: 0 0 80%; scroll-snap-align: start; }
 
   /* people in short rows, add-ons with their tick box beside them */
   .team { gap: 0; } .team .team__lead { gap: var(--space-md); padding-bottom: var(--space-lg); } .team__lead img { width: 7rem; } .team__lead > div { flex: 1; min-width: 0; } .team__lead h3 { font-size: 1.75rem; }
   .team__mate { padding-block: var(--space-md) !important; } .team__mate :is(img, span) { width: 5rem; } .team__mate span { font-size: 1.5rem; } .team__mate p { font-size: var(--text-sm); }
-  .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-md); } .rows .want { grid-column: 2; grid-row: 1 / 3; }
+  .extras { margin-top: var(--space-xl); } .extras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-md); } .extras h4 { font-size: var(--text-md); } .extras li p { margin: 0; font-size: var(--text-sm); } .extras :is(.want, .extras__soon) { grid-column: 2; grid-row: 1 / 3; margin: 0; }
   .promise { font-size: var(--text-md); }
   .field .actions { display: grid; } .field .btn { min-height: 56px; }
 }

@@ -1,6 +1,7 @@
 ---
 // One sample site in the middle, a carousel of choices under it. Choosing changes the site.
 import Want from './Want.astro';
+import Crown from './Crown.astro';
 const { id, kind, title, lead, items, noun, class: cls } = Astro.props;
 ---
 <section id={id} class:list={['picker', cls]} data-picker={kind}>
@@ -9,7 +10,7 @@ const { id, kind, title, lead, items, noun, class: cls } = Astro.props;
     <div class="picker__stage"><slot />
       {items.map(([k, n, , kinds]) => kinds && (
         <div class="kinds" data-kinds={k} role="group" aria-label={`Kinds of ${n.toLowerCase()}`} hidden>
-          {kinds.map(([kind, label], i) => <button type="button" data-set-kind={kind} aria-pressed={String(i === 0)}>{label}</button>)}
+          {kinds.map(([kind, label, premium], i) => <button type="button" data-set-kind={kind} data-words={`${label.toLowerCase()}${premium ? ', premium' : ''}`} aria-pressed={String(i === 0)}>{premium && <Crown />}{label}{premium && <span class="visually-hidden">, premium</span>}</button>)}
         </div>
       ))}
     </div>

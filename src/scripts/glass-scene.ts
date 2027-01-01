@@ -7,7 +7,7 @@ const page = scene.querySelector<HTMLElement>('.g-page')!;
 const ribs = [...scene.querySelectorAll<HTMLElement>('.ribs > span')];
 const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-set-kind]')];
 const want = root.querySelectorAll<HTMLInputElement>('.picker__info [data-want]')[[...root.querySelectorAll<HTMLElement>('.dock__item')].findIndex((b) => b.dataset.key === 'glass')];
-const base = want.value;
+const base = want.value.replace(/ \(.*\)$/, ''); // a remembered pick may already name a kind
 const plain = page.cloneNode(true) as HTMLElement; // taken before the engine touches the page
 plain.querySelectorAll('[data-glass-layer]').forEach((e) => e.removeAttribute('data-glass-layer'));
 let glass: Glass | null = null, active = false, near = false, turn = 0;
@@ -38,10 +38,12 @@ async function update() {
 root.addEventListener('scene', (e) => { active = (e as CustomEvent).detail === 'glass'; update(); });
 new IntersectionObserver(([e]) => { near = e.isIntersecting; update(); }, { rootMargin: '100px' }).observe(scene.parentElement!);
 new ResizeObserver(() => { if (active && scene.dataset.kind === 'ribbed') fillRibs(); }).observe(scene);
+const choose = (b: HTMLButtonElement) => { scene.dataset.kind = b.dataset.setKind; buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
+const kept = buttons.find((b) => want.value === `${base} (${b.dataset.words})`);
+if (kept) choose(kept); else want.value = `${base} (${buttons[0].dataset.words})`; // the message always names the kind
 buttons.forEach((b) => b.addEventListener('click', () => {
-  scene.dataset.kind = b.dataset.setKind;
-  buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  want.value = `${base} (${b.textContent!.toLowerCase()})`;
+  choose(b);
+  want.value = `${base} (${b.dataset.words})`;
   want.dispatchEvent(new Event('change'));
   root.dispatchEvent(new Event('hold'));
   update();
