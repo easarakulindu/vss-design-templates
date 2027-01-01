@@ -5,14 +5,15 @@ const TITLES = ['What do you want to insure?', 'Tell us a little', 'How do we re
 
 export default function Quote({ kinds }: { kinds: string[] }) {
   const [step, setStep] = useState(0);
-  const [kind, setKind] = useState(kinds[0]);
+  const [kind, setKind] = useState(kinds.includes('Home') ? 'Home' : kinds[0]);
   const [form, setForm] = useState({ details: '', name: '', phone: '' });
   const [said, setSaid] = useState('');
   const box = useRef<HTMLFormElement>(null);
 
   // The choice made in the hero carries down to the quote.
   useEffect(() => {
-    const on = (e: Event) => setKind((e as CustomEvent).detail === 'Car' ? 'Motor' : (e as CustomEvent).detail);
+    const on = () => { const c = document.documentElement.dataset.cover; if (c) setKind(c === 'Car' ? 'Motor' : c); };
+    on();
     window.addEventListener('cover:choose', on);
     return () => window.removeEventListener('cover:choose', on);
   }, []);

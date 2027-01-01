@@ -5,16 +5,26 @@ import Hero from '../components/Hero.astro';
 import Carousel from '../components/Carousel.astro';
 import Want from '../components/Want.astro';
 import Studio from '../components/Studio.astro';
+import Picker from '../components/Picker.astro';
+import Mini from '../components/Mini.astro';
+import Scenes from '../components/Scenes.astro';
 import { site } from '../site.js';
+import { r as restaurant } from '../data/restaurant.js';
+import { e as institute } from '../data/institute.js';
+const photoCredits = [...restaurant.credits, institute.credits[2], ['Luc Viatour, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:02-Meduses-Chrysaora_fuscescens-Nausicaa-07-2024-Luc-Viatour.jpg']];
 import { layouts, looks, motions, addons } from '../data/showcase.js';
 import '../styles/home.css';
+import '../styles/picker.css';
+import '../styles/scenes.css';
+import '../styles/home-phone.css';
 ---
-<Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap">
+<Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&family=Newsreader:opsz,wght@6..72,400..600&family=Fredoka:wght@400..600&family=Archivo+Black&display=swap">
   <header class="nav--hero">
     <div class="container nav glass-head">
     <div class="nav__glass" aria-hidden="true"></div>
     <Brand dark />
-    <nav aria-label="Main"><ul><li><a href="#samples">Samples</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#looks">Aesthetics</a></li><li><a href="#motion">Animations</a></li><li><a href="#how">How it works</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <button type="button" class="nav__menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main"><ul><li><a href="#samples">Samples</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#looks">Aesthetics</a></li><li><a href="#motion">Animations</a></li><li><a href="#how">How it works</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     </div>
   </header>
   <main id="main">
@@ -22,36 +32,14 @@ import '../styles/home.css';
     <Carousel />
     <Studio />
 
-    <section id="layouts" class="band">
-      <div class="container">
-        <h2>Layouts</h2>
-        <p class="lead">How your page is arranged.</p>
-        <ul class="grid grid--five">
-          {layouts.map(([k, n, d]) => <li><div class={`wire wire--${k}`} aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>{n}</h3><p>{d}</p><Want item={`${n} layout`} /></li>)}
-        </ul>
-      </div>
-    </section>
-
-    <section id="looks" class="light">
-      <div class="container">
-        <h2>Design aesthetics</h2>
-        <p class="lead">The same card in five styles.</p>
-        <ul class="grid grid--five">
-          {looks.map(([k, n]) => (
-            <li>
-              <div class={`look look--${k}`}><div class="card"><strong>Morning class</strong><span>Saturday, 9 to 11</span><em>Join</em></div></div>
-              <h3>{n}</h3><Want item={`${n} style`} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <Picker id="layouts" class="band" kind="layout" noun="layout" title="Layouts" lead="How your page is arranged. Same site, new shape." items={layouts}><Mini /></Picker>
+    <Picker id="looks" class="light" kind="look" noun="style" title="Design aesthetics" lead="How your page feels. Each style on a site it suits." items={looks}><Scenes /></Picker>
 
     <section id="motion" class="band">
       <div class="container">
         <h2>Animations</h2>
         <p class="lead">Watch each effect, then pick your favourites.</p>
-        <ul class="grid grid--three">
+        <ul class="grid grid--three swipe">
           {motions.map(([k, n, d]) => (
             <li>
               <div class={`stage stage--${k}`} aria-hidden="true"><b></b><b></b><b></b></div>
@@ -81,7 +69,7 @@ import '../styles/home.css';
       </div>
     </section>
   </main>
-  <footer class="container foot"><p>{site.name}. Sample businesses shown here are made up.</p></footer>
+  <footer class="container foot"><p>{site.name}. Sample businesses shown here are made up.</p><p>Photos in the previews: {photoCredits.map(([who, url], i) => <>{i > 0 && '; '}<a href={url}>{who}</a></>)}. Photo of Sasun Nethsilu: Thamod Rodrigo, Behance.lk.</p></footer>
   <script>
     import '../scripts/home';
     // The menu stays out of the way until the visitor starts scrolling.
@@ -89,6 +77,15 @@ import '../styles/home.css';
     const peek = () => head.classList.toggle('is-away', scrollY < 40);
     addEventListener('scroll', peek, { passive: true });
     peek();
+    // On small screens the links sit in a panel behind a Menu button.
+    const menu = head.querySelector<HTMLButtonElement>('.nav__menu')!;
+    const open = (on: boolean) => { head.classList.toggle('is-open', on); menu.setAttribute('aria-expanded', String(on)); menu.textContent = on ? 'Close' : 'Menu'; };
+    head.classList.add('has-menu');
+    menu.addEventListener('click', () => open(!head.classList.contains('is-open')));
+    document.addEventListener('click', (e) => { const t = e.target as Element; if (!t.closest('.nav--hero') || t.closest('#menu a')) open(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('is-open')) { open(false); menu.focus(); } });
+    import '../scripts/glass-scene';
+    import '../scripts/picker';
     import '../scripts/offer';
     import '../scripts/grow';
     import '../scripts/prism-bar';

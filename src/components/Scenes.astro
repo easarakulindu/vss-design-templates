@@ -1,0 +1,84 @@
+---
+// One made-up business per style, chosen because the style suits it. Words, parts and arrangement all differ.
+const bars = [38, 52, 44, 66, 58, 82, 74];
+---
+<div class="mini mini--scenes" aria-hidden="true">
+  <div class="scene s-minimal" data-scene="minimal">
+    <div class="s-nav"><b>Oak & Line</b><span><i>Tables</i><i>Chairs</i><i>Studio</i></span></div>
+    <div class="s-copy"><strong>Tables,<br />made slowly.</strong><p>Solid wood furniture, built to order.</p><em>See the collection</em></div>
+    <img src="/photos/edu-craft.jpg" alt="" width="1200" height="800" loading="lazy" />
+    <ul><li>Oak</li><li>Ash</li><li>Walnut</li></ul>
+  </div>
+
+  <div class="scene s-glass" data-scene="glass" data-kind="prism" hidden>
+    <div class="g-page">
+      <img data-glass-layer src="/photos/jellyfish.webp" alt="" width="2000" height="1333" />
+      <strong data-glass-layer>Meet<br />the deep</strong>
+    </div>
+    <div class="ribs">{Array.from({ length: 11 }, (_, i) => <span style={`--i:${i}`}></span>)}</div>
+    <div class="s-nav"><b>Tidehouse</b></div>
+    <div class="pane ticket"><div><b>Night tour</b><small>Lights off, lanterns on</small></div><em>Book</em></div>
+  </div>
+
+  <div class="scene s-brutal" data-scene="brutal" hidden>
+    <div class="s-nav"><b>INKHOUSE</b><span><i>Classes</i><i>Prices</i><i>Find us</i></span></div>
+    <strong>Make it loud.<br /><mark>Print it.</mark></strong>
+    <div class="box box1"><b>T-shirts</b><p>Bring your own. Leave with ink on it.</p></div>
+    <div class="box box2"><b>Posters</b><p>Two colours, one afternoon.</p></div>
+    <div class="box box3"><em>Book a class</em></div>
+    <svg class="star" viewBox="0 0 100 100"><path d="M50 2l11 20 21-10-4 23 21 9-19 14 11 20-23-1-5 22-16-17-18 15-1-23-23 1 13-19-17-14 22-8-5-22 21 10z" /></svg><div class="star star--word">Open<br />studio</div>
+  </div>
+
+  <div class="scene s-neu" data-scene="neu" hidden>
+    <div class="s-nav"><b>Hush Home</b><span><i>Rooms</i><i>Lights</i><i>Help</i></span></div>
+    <div class="s-copy"><strong>Your home,<br />quietly handled</strong><p>Heat, light and blinds in one place.</p><em>Try it</em></div>
+    <div class="soft dial"><div><b>22°</b><small>Living room</small></div></div>
+    <div class="soft row1"><span>Lamps</span><s class="on"></s></div>
+    <div class="soft row2"><span>Blinds</span><s></s></div>
+    <div class="soft level"><span>Brightness</span><div><s></s></div></div>
+  </div>
+
+  <div class="scene s-dark" data-scene="dark" hidden>
+    <div class="s-nav"><b>Northbeam</b><span><i>Product</i><i>Pricing</i><i>Log in</i></span></div>
+    <div class="s-copy"><strong>See what sells,<br />as it sells</strong><p>Live sales for small shops, on one screen.</p><em>Start free</em></div>
+    <div class="board">
+      <div class="top"><span>This week</span><span>All shops</span></div>
+      <div class="bars">{bars.map((h, i) => <i class:list={{ hot: i === 5 }} style={`height:${h}%`}></i>)}</div>
+      <div class="days">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => <span>{d}</span>)}</div>
+    </div>
+  </div>
+
+  <div class="scene s-editorial" data-scene="editorial" hidden>
+    <div class="mast">The Long Table</div>
+    <div class="s-nav"><span><i>Stories</i><i>Recipes</i><i>Places</i><i>Subscribe</i></span></div>
+    <figure><img src="/photos/oven.jpg" alt="" width="1200" height="800" loading="lazy" /></figure>
+    <div class="lead-story"><strong>The woman who keeps the fire</strong><p>She lights the oven before dawn and does not leave it until the last loaf is out.</p><em>Read the story</em></div>
+    <div class="col"><b>A room full of lanterns</b><p>Dinner in a dining room that glows like a harbour at night.</p></div>
+    <div class="col"><b>Rice, smoke and patience</b><p>Why the best part of the pan is the part that sticks.</p></div>
+  </div>
+
+  <div class="scene s-aurora" data-scene="aurora" hidden>
+    <div class="s-nav"><b>Stillwater</b><span><i>Sleep</i><i>Breathe</i><i>Journal</i></span></div>
+    <div class="orb"></div>
+    <div class="s-copy"><strong>Breathe out.<br />You have time.</strong><p>Short guided breaks for busy days.</p><em>Begin</em></div>
+    <ul><li>3 minutes</li><li>Calm</li><li>Sleep</li><li>Focus</li></ul>
+  </div>
+
+  <div class="scene s-clay" data-scene="clay" hidden>
+    <picture><source media="(max-width: 40rem)" srcset="/photos/scene-clay-phone.webp" /><img src="/photos/scene-clay.webp" alt="" width="1600" height="1000" loading="lazy" /></picture>
+    <div class="s-nav"><b>Pebble Play</b><span><i>Games</i><i>Stories</i><i>Parents</i></span></div>
+    <div class="s-copy"><p>Letters, numbers and silly sounds.</p><em>Play now</em></div>
+  </div>
+
+  <div class="scene s-luxury" data-scene="luxury" hidden>
+    <img src="/photos/room.jpg" alt="" width="1200" height="800" loading="lazy" />
+    <div class="s-nav"><span><i>Dining</i><i>Cellar</i></span><b>Maison Ondine</b><span><i>Private rooms</i><i>Reserve</i></span></div>
+    <div class="s-copy"><strong>An evening,<br />unhurried</strong><p>Eight courses by lantern light.</p><em>Reserve a table</em></div>
+  </div>
+
+  <div class="scene s-pastel" data-scene="pastel" hidden>
+    <picture><source media="(max-width: 40rem)" srcset="/photos/scene-pastel-phone.webp" /><img src="/photos/scene-pastel.webp" alt="" width="1600" height="1000" loading="lazy" /></picture>
+    <div class="s-nav"><b>Sugarcloud</b><span><i>Macarons</i><i>Gift boxes</i><i>Our kitchen</i></span></div>
+    <div class="s-copy"><strong>Little clouds<br />of almond</strong><p>Macarons baked every morning.</p><em>Fill a box</em></div>
+  </div>
+</div>

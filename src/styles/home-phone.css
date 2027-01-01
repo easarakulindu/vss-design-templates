@@ -1,0 +1,51 @@
+/* Small screens: the page is rearranged for a phone, not squeezed onto it. */
+.nav__menu { display: none; }
+@media (max-width: 47rem) {
+  .has-menu .glass-head { min-height: 60px; }
+  .has-menu .nav__menu { display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 1; min-width: 5.5rem; min-height: 44px; padding-inline: var(--space-md); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md) var(--font-body); cursor: pointer; }
+  .has-menu .glass-head > nav { position: absolute; inset: calc(100% + var(--space-xs)) 0 auto; display: none; padding: var(--space-sm); border-radius: 1.75rem; background: oklch(17% 0.055 262); box-shadow: 0 0 0 1px oklch(98% 0.004 260 / 0.18), 0 30px 50px -20px var(--demo-black); }
+  .has-menu.is-open .glass-head > nav { display: block; }
+  .has-menu nav ul { display: grid; gap: 0; font-size: var(--text-lg); }
+  .has-menu.nav--hero nav li:nth-child(n) { display: block; }
+  .nav--hero.has-menu nav a { display: flex; min-height: 52px; padding-inline: var(--space-md); border-radius: 1rem; color: var(--demo-white); }
+  .nav--hero.has-menu nav a:active { background: oklch(98% 0.004 260 / 0.12); }
+  .has-menu .nav__lens { display: none; }
+  /* still prism glass, with a little more tint because words pass under it all the time on a phone */
+  .nav--hero:not(.on-light) .nav__glass.is-prism { background: oklch(19% 0.06 262 / 0.6); }
+}
+@media (max-width: 40rem) {
+  section { --space-2xl: 2.25rem; }
+  section:not(.hero, .picker) { padding-block: 3.5rem; } .picker { padding-block: 5rem 2rem; }
+  .nav--hero .brand img { width: 34px; height: 34px; } .nav--hero .brand strong { font-size: var(--text-xl); }
+
+  /* opening: bigger words, a taller picture, no empty band between them */
+  .hero__copy { top: 2.75rem; }
+  .hero h1 { font-size: min(16.5vw, 9.5svh); } .hero__news { font-size: min(13.5vw, 9svh); } .hero__copy--cheer { top: 5.75rem; }
+  .hero__art { height: max(75vw, 60svh); }
+
+  /* samples: a tall phone picture of each site, then a row of three to choose from */
+  .show__head { align-items: baseline; gap: var(--space-xs) var(--space-lg); } .show__head h2 { font-size: 2.5rem; max-width: 9ch; } .show__head a { display: inline-flex; align-items: center; min-height: 44px; }
+  .slide__shot, .is-ready .slide__shot { aspect-ratio: 3 / 4; }
+  .slide__actions { justify-content: space-between; } .slide__actions .btn { flex: 1; }
+  .is-ready .spiral { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); width: auto; height: auto; margin-top: var(--space-lg); }
+  .thumb { position: relative; left: auto; top: auto; width: auto; translate: none; scale: none; rotate: none; }
+  .thumbs__pause { position: static; translate: none; grid-column: 1 / -1; justify-self: center; }
+
+  /* previews: description, then every control on one line within reach of a thumb */
+  .picker__head .lead { font-size: var(--text-md); }
+  .picker__bar { position: relative; gap: var(--space-sm); } .picker__info { flex: 1 1 100%; }
+  .picker__info li > div { min-height: 4.75rem; }
+  .picker__info .want { padding-right: var(--space-sm); font-weight: 500; }
+  .picker__tools { position: absolute; right: 0; bottom: 0; } .picker__tools [data-hold] { min-width: 4.5rem; }
+
+  /* animations: swipe along a row instead of scrolling past nine big cards */
+  .swipe.grid--three { position: relative; display: flex; gap: var(--space-md); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .swipe.grid--three > li { flex: 0 0 80%; scroll-snap-align: start; }
+
+  /* people in short rows, add-ons with their tick box beside them */
+  .team { gap: 0; } .team .team__lead { gap: var(--space-md); padding-bottom: var(--space-lg); } .team__lead img { width: 7rem; } .team__lead > div { flex: 1; min-width: 0; } .team__lead h3 { font-size: 1.75rem; }
+  .team__mate { padding-block: var(--space-md) !important; } .team__mate :is(img, span) { width: 5rem; } .team__mate span { font-size: 1.5rem; } .team__mate p { font-size: var(--text-sm); }
+  .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-md); } .rows .want { grid-column: 2; grid-row: 1 / 3; }
+  .promise { font-size: var(--text-md); }
+  .field .actions { display: grid; } .field .btn { min-height: 56px; }
+}
