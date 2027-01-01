@@ -1,12 +1,11 @@
 ---
 import { site } from '../site.js';
 import BackToMain from './BackToMain.astro';
-const { name, credits } = Astro.props;
+const { name } = Astro.props;
 ---
 <footer class="foot">
   <div class="container">
-    <p>{name} is a made-up business. Demo site by {site.name}. <a href="/#samples">All designs</a></p>
-    {credits.length > 0 && <p>Photographs: {credits.map(([who, url], i) => <>{i > 0 && ', '}<a href={url}>{who}</a></>)}</p>}
+    <p>{name} is a made-up business. Demo site by {site.name}. <a href="/#samples">All designs</a>, <a href="/credits">photo credits</a></p>
   </div>
 </footer>
 <BackToMain />

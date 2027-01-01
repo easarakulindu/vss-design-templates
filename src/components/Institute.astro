@@ -11,7 +11,7 @@ const { page = '' } = Astro.props;
 const root = '/institute-standard';
 const home = page === '';
 const label = page === 'course' ? e.courses[0][0] : PAGES.find(([p]) => p === page)[1];
-const fonts = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Nunito+Sans:wght@400;600&display=swap';
+const fonts = 'institute';
 const list = home ? e.courses.slice(0, 3) : e.courses;
 ---
 <Base title={`${label}: ${e.name} (standard demo)`} description={e.line} fonts={fonts}>
@@ -84,7 +84,7 @@ const list = home ? e.courses.slice(0, 3) : e.courses;
       </div></section>
     )}
   </main>
-  <DemoFoot name={e.name} credits={e.credits} />
+  <DemoFoot name={e.name} />
   <script>
     import '../scripts/demo';
   </script>

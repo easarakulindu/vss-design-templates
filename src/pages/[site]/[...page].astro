@@ -13,7 +13,7 @@ const { site: slug, page = '' } = Astro.params;
 const root = `/${slug}`;
 const href = (p) => (p ? `${root}/${p}` : root);
 const label = PAGES.find(([p]) => p === page)[1];
-const fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla:wght@400;500&display=swap';
+const fonts = 'restaurant';
 const home = page === '';
 ---
 <Base title={`${label}: ${r.name} (standard demo)`} description={r.line} fonts={fonts}>
@@ -95,7 +95,7 @@ const home = page === '';
     )}
 
   </main>
-  <DemoFoot name={r.name} credits={r.credits} />
+  <DemoFoot name={r.name} />
   <script>
     import '../../scripts/demo';
   </script>

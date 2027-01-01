@@ -1,0 +1,24 @@
+---
+// The footer of our own pages: who we are, where things are, how to reach us.
+import Brand from './Brand.astro';
+import { site } from '../site.js';
+const phone = `+${site.whatsapp}`.replace(/^(\+94)(\d\d)(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+const columns = [
+  ['Explore', [['Samples', '/#samples'], ['Layouts', '/#layouts'], ['Design aesthetics', '/#looks'], ['Animations', '/animations'], ['Add-ons', '/#addons']]],
+  ['Company', [['How it works', '/#how'], ['Team', '/#team'], ['Contact', '/#contact']]],
+  ['Get in touch', [[`WhatsApp ${phone}`, `https://wa.me/${site.whatsapp}`], [site.email, `mailto:${site.email}`]]],
+];
+const word = site.name.split(' ')[0];
+---
+<footer class="site-foot">
+  <div class="container">
+    <div class="site-foot__top">
+      <div class="site-foot__who"><Brand dark /><p>Pick a design you like. We build it around your business.</p></div>
+      {columns.map(([title, links]) => (
+        <nav class="site-foot__col" aria-label={title}><h2>{title}</h2><ul>{links.map(([n, to]) => <li><a href={to}>{n}</a></li>)}</ul></nav>
+      ))}
+    </div>
+    <div class="site-foot__small"><p>© {new Date().getFullYear()} {site.name}. The sample businesses are made up. <a href="/credits">Photo credits</a></p></div>
+    <p class="site-foot__word" aria-hidden="true">{[...word].map((l) => <span>{l}</span>)}</p>
+  </div>
+</footer>

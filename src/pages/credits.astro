@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import SiteFoot from '../components/SiteFoot.astro';
+import { site } from '../site.js';
+import { photos, others } from '../data/credits.js';
+import '../styles/home.css';
+---
+<Base title={`Photo credits, ${site.name}`} description="The people whose photos and work appear on our site and sample sites." fonts="vss">
+  <header class="container nav"><Brand dark /><a href="/">Back to the main site</a></header>
+  <main id="main">
+    <section class="credits">
+      <div class="container">
+        <h1>Photo credits</h1>
+        <p class="lead">Thank you to everyone whose work appears on our site and sample sites.</p>
+        <ul class="grid credits__grid">
+          <li>
+            <figure><img class="cover" src="/team/sasun.webp" alt="" width="640" height="640" loading="lazy" /></figure>
+            <h2>Portrait of Sasun Nethsilu</h2>
+            <p>Thamod Rodrigo, Behance.lk</p>
+            <p>Used with permission</p>
+          </li>
+          {photos.map((p) => (
+            <li>
+              <figure><img class="cover" src={p.src} alt="" width="600" height="400" loading="lazy" /></figure>
+              <h2>{p.shows}</h2>
+              <p>{p.who}</p>
+              <p>{p.terms ? <a href={p.terms}>{p.licence}<span class="visually-hidden"> licence for {p.shows}</span></a> : p.licence}, <a href={p.source}>original<span class="visually-hidden"> of {p.shows}</span></a></p>
+            </li>
+          ))}
+        </ul>
+        <p class="credits__note">We cropped and resized these photos to fit our pages. The pizza, flatbread, pear and paella are also cut out from their backgrounds on the restaurant sample, and the jellyfish and dining room appear in our animations.</p>
+        <h2 class="credits__more">Also used</h2>
+        <ul class="credits__list">{others.map(([what, who, licence, url]) => <li><strong>{what}</strong><p>{who}. <a href={url}>{licence}<span class="visually-hidden">: {what}</span></a></p></li>)}</ul>
+      </div>
+    </section>
+  </main>
+  <SiteFoot />
+  <script>
+    import '../scripts/arrive';
+  </script>
+</Base>

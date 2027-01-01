@@ -10,8 +10,8 @@
   .nav--hero.has-menu nav a { display: flex; min-height: 52px; padding-inline: var(--space-md); border-radius: 1rem; color: var(--demo-white); }
   .nav--hero.has-menu nav a:active { background: oklch(98% 0.004 260 / 0.12); }
   .has-menu .nav__lens { display: none; }
-  /* still prism glass, with a little more tint because words pass under it all the time on a phone */
-  .nav--hero:not(.on-light) .nav__glass.is-prism { background: oklch(19% 0.06 262 / 0.6); }
+  /* still prism glass at the rim, but tinted enough that words passing under it cannot be half read */
+  .nav--hero:not(.on-light) .nav__glass.is-prism { background: oklch(19% 0.06 262 / 0.9); } .nav--hero.on-light .nav__glass.is-prism { background: oklch(98% 0.004 260 / 0.93); }
 }
 @media (max-width: 40rem) {
   section { --space-2xl: 2.25rem; }
@@ -42,7 +42,26 @@
   /* people in short rows, add-ons with their tick box beside them */
   .team { gap: 0; } .team .team__lead { gap: var(--space-md); padding-bottom: var(--space-lg); } .team__lead img { width: 7rem; } .team__lead > div { flex: 1; min-width: 0; } .team__lead h3 { font-size: 1.75rem; }
   .team__mate { padding-block: var(--space-md) !important; } .team__mate :is(img, span) { width: 5rem; } .team__mate span { font-size: 1.5rem; } .team__mate p { font-size: var(--text-sm); }
-  .extras { margin-top: var(--space-xl); } .extras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-md); } .extras h4 { font-size: var(--text-md); } .extras li p { margin: 0; font-size: var(--text-sm); } .extras :is(.want, .extras__soon) { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+/* add-ons: one list per group. The whole line can be pressed, and the words get the full width. */
+  .extras { margin-top: var(--space-xl); gap: var(--space-sm); } .extras__head h3 { font-size: 1.5rem; } .extras__head p { margin-top: 0; font-size: var(--text-sm); }
+  .extras ul { gap: 0; border-radius: var(--radius-card); background: oklch(98% 0.004 260 / 0.06); overflow: clip; }
+  .extras li, .extras li:hover { position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: var(--space-md); align-items: start; padding: 0.8rem var(--space-md); border-radius: 0; background: none; } .extras li + li { border-top: 1px solid oklch(98% 0.004 260 / 0.1); } .extras li:has(:checked) { background: oklch(70% 0.21 42 / 0.14); box-shadow: none; }
+  .extras h4 { grid-column: 2; font-size: var(--text-md); } .extras li p { grid-column: 2; margin: 0; font-size: var(--text-sm); line-height: 1.45; }
+  .extras .want { grid-column: 1; grid-row: 1; min-height: 0; margin: 1px 0 0; font-size: 0; } .extras .want input { flex: none; width: 24px; height: 24px; margin: 0; } .extras .want::after { content: ""; position: absolute; inset: 0; }
+  .extras__soon { grid-column: 2; min-height: 0; margin: var(--space-2xs) 0 0; font-size: var(--text-sm); }
   .promise { font-size: var(--text-md); }
   .field .actions { display: grid; } .field .btn { min-height: 56px; }
+
+  /* rhythm: words sit close to their heading, sections are evenly spaced, nothing floats in an empty band */
+  section:not(.hero, .picker), .picker { padding-block: 3.5rem; } #main h2 + .lead, .picker__head .lead { margin-top: var(--space-xs); font-size: 1.0625rem; }
+  .premium-note { font-size: var(--text-sm); } .wall { margin-top: var(--space-md); }
+  .steps { margin-top: var(--space-lg); } .steps li { grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--space-sm); padding-block: 0.85rem; border-top-width: 1px; } .steps li::before { font-size: 1.5rem; } .steps p { font-size: 0.9375rem; } .promise { margin-top: var(--space-lg); padding-left: var(--space-md); font-size: 0.9375rem; }
+  .dock { height: 7.25rem; }
+  /* something else: one line until it is ticked */
+  .else, #addons .else, .all .else { gap: 0; margin-top: var(--space-md); } .else:not(:has(:checked)) input[type="text"] { display: none; } .else input[type="text"] { flex-basis: 100%; }
+  .package label { padding: 0.75rem var(--space-md); } .package { gap: var(--space-xs); }
+  /* opening: a button straight away, and a shorter scroll to the samples */
+  .hero__go { display: inline-flex; } .story-on .story { height: 190svh; }
 }
+/* a phone works hard enough: the backdrop stays still */
+@media (max-width: 47rem) { body::before { animation: none; } }

@@ -99,3 +99,4 @@ section { padding-block: var(--section-gap-s); }
   .road__list li, .road__list li:nth-child(odd), .road__list li:nth-child(even) { width: auto; justify-self: start; text-align: left; margin-left: 3.5rem; }
 }
 .pro-head { font-size: clamp(2.25rem, 5vw, 4.5rem); }
+@media (max-width: 30rem) { .bar ul { flex-wrap: nowrap; } .bar li { flex: 1 1 auto; } .bar nav a { justify-content: center; padding-inline: 0.3rem; font-size: clamp(0.6875rem, 3.35vw, 0.875rem); white-space: nowrap; } }

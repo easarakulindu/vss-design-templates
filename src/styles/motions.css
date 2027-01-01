@@ -10,7 +10,7 @@
 .stage--turn b:first-child { background: url("/photos/motion-turn.webp") 0 0 / 600% 400%; } .stage--apart b:first-child { background: url("/photos/motion-apart.webp") 100% 100% / 500% 400%; }
 .stage--sketch b { background: url("/photos/motion-sketch-line.webp") center / cover; } .stage--sketch b + b { background: url("/photos/motion-sketch-color.webp") center / cover; -webkit-mask: linear-gradient(105deg, black 45%, transparent 55%) 0 0 / 300% 100%; mask: linear-gradient(105deg, black 45%, transparent 55%) 0 0 / 300% 100%; }
 .stage--pieces { background: radial-gradient(circle at 50% 50%, var(--color-paper-3), var(--color-field)); } .stage--pieces b:first-child { width: 8rem; height: 8rem; background: url("/logo/a-dark.svg") center / contain no-repeat; } .stage--pieces canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage--glass b:first-child { position: absolute; inset: 0; width: auto; height: auto; background: url("/photos/jellyfish.webp") 50% 45% / cover; }
+.stage--glass b:first-child { position: absolute; inset: 0; width: auto; height: auto; background: url("/photos/motion-jellyfish.webp") 50% 45% / cover; }
 .stage--glass { container-type: inline-size; } .stage--glass b + b { transform: translate(-10cqi, -8cqi); position: absolute; left: calc(50% - 64px); top: calc(50% - 64px); width: 128px; height: 128px; border-radius: 50%; background: oklch(100% 0 0 / 0.06); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.6), inset 0 6px 16px oklch(100% 0 0 / 0.35), 0 18px 30px -14px oklch(15% 0 0 / 0.55); }
 @media (prefers-reduced-motion: no-preference) {
   .stage--sketch.is-playing b:nth-child(2) { animation: colour-in 2.6s var(--ease-in-out) 300ms both; }

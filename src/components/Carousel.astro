@@ -44,7 +44,7 @@ const place = samples.map((s, i) => samples.slice(0, i).filter((o) => tier(o) ==
       <div class="spiral">
         {samples.map((s, i) => (
           <button type="button" class="thumb" data-go={i} data-k={i} data-of={tier(s)} hidden={tier(s) !== tiers[0]} style={`--a:${place[i] * (360 / (n / 2))}; --s:${1 - place[i] * 0.2}`} aria-label={`Show ${s.name}`}>
-            {s.slug ? <img class="cover" src={shot(s)} alt="" width="1440" height="900" /> : <span>{s.name}</span>}
+            {s.slug ? <img class="cover" src={`/shots/${s.slug}-small.webp`} alt="" width="640" height="400" /> : <span>{s.name}</span>}
             <i class="thumb__progress"></i>
           </button>
         ))}

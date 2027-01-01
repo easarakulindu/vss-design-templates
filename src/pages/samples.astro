@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Brand from '../components/Brand.astro';
+import SiteFoot from '../components/SiteFoot.astro';
 import Offer from '../components/Offer.astro';
 import Price from '../components/Price.astro';
 import { site } from '../site.js';
 import { samples } from '../data/showcase.js';
 import '../styles/home.css';
 ---
-<Base title={`All samples by ${site.name}`} description="Every sample website." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap">
+<Base title={`All samples by ${site.name}`} description="Every sample website." fonts="vss">
   <header class="container nav"><Brand dark /></header>
   <main id="main">
     <section>
@@ -20,7 +21,7 @@ import '../styles/home.css';
       </div>
     </section>
   </main>
-  <footer class="container foot"><p><a href="/#contact">Contact us</a></p></footer>
+  <SiteFoot />
   <script>
     import '../scripts/offer';
     import '../scripts/arrive';

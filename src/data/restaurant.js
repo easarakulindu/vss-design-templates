@@ -24,10 +24,4 @@ export const r = {
   address: '12 Example Street, Your Town',
   email: 'table@example.com',
   quotes: ['A guest’s words about dinner go here.', 'A second review, in the guest’s own words.', 'A third, perhaps about a celebration.'],
-  credits: [
-    ['Øyvind Holmstad, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Pizza_baker_woman_stone_oven_2.jpg'],
-    ['Wilfredor, CC0', 'https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg'],
-    ['Jebulon, CC0', 'https://commons.wikimedia.org/wiki/File:Cooking_a_paella.jpg'],
-    ['Jubair1985, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Bangladeshi_Prawn_Curry.jpg'],
-  ],
 };

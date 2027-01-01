@@ -16,7 +16,7 @@ const { page = '' } = Astro.props;
 const root = '/insurance-premium';
 const home = page === '';
 const label = PAGES.find(([p]) => p === page)[1];
-const fonts = 'https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap';
+const fonts = 'insurance-premium';
 const kinds = b.services.map(([n]) => n);
 const pics = { Home: 'home', Motor: 'car', Travel: 'travel' };
 const icon = {
@@ -119,7 +119,7 @@ const trust = [['Independent', 'We work for you, not for an insurer.'], ['Licens
         </div></section>
       )}
     </main>
-    <DemoFoot name={b.name} credits={[]} />
+    <DemoFoot name={b.name} />
   </div>
   <script>
     import '../scripts/demo';

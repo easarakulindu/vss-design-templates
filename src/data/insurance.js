@@ -22,9 +22,4 @@ export const b = {
   email: 'hello@example.com',
   address: '24 Example Road, Your Town',
   hours: [['Monday to Friday', '8:30 to 17:00'], ['Saturday', '9:00 to 13:00'], ['Sunday', 'Closed']],
-  credits: [
-    ["w_lemay, CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Herbert_and_Katherine_Jacobs_House_I,_Toepfer_Avenue_and_Birch_Avenue,_Westmorland,_Madison,_WI.jpg"],
-    ["Shuvaev, CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:The_Kelly_Family_House_in_East_Falls,_Philadelphia.JPG"],
-    ["Tim Evanson, CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:East_side_-_Baxter_Hotel_-_Bozeman_Montana_-_2013-070-09.jpg"],
-  ],
 };

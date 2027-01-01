@@ -19,10 +19,4 @@ export const e = {
   email: 'learn@example.com',
   address: '8 Example Lane, Your Town',
   hours: [['Tuesday to Friday', '10:00 to 20:00'], ['Saturday and Sunday', '9:00 to 17:00'], ['Monday', 'Closed']],
-  credits: [
-    ["Shoodho, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Art_%26_feminism_Botswana_Training_session_2023_participants.jpg"],
-    ["Saintfevrier, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kefalonia_Wild_Flora_project_students_in_computer_lab.jpg"],
-    ["AchillesPen, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ariyarn_Shop_and_Studio_Craft_Table_Interior_in_Park_Ridge,_IL.jpg"],
-    ["Mbrickn, CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Social_Distancing_in_a_Computer_Lab.jpg"],
-  ],
 };

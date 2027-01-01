@@ -224,3 +224,7 @@ section { padding-block: var(--section-gap-s); }
   .bar__in { min-height: 64px; } .bar .wordmark { font-size: var(--text-md); } .bar .wordmark svg { width: 26px; } .bar__call { padding: 6px var(--space-sm); font-size: var(--text-sm); } .bar__call small { font-size: inherit; font-weight: 600; color: inherit; } .bar__call span { display: none; } .bar__call { min-height: 48px; align-items: center; white-space: nowrap; }
   .covers { grid-template-columns: minmax(0, 1fr); } .covers .has-pic { min-height: 17rem; } .covers a { min-height: 9rem; } .policy p { line-height: 1.9; } .is-ready .plain__list { position: sticky; bottom: var(--space-sm); z-index: 2; min-height: 0; padding: var(--space-md); border-radius: 1rem; background: var(--color-white); box-shadow: 0 0 0 1px var(--color-rule), 0 20px 40px -16px var(--color-shade); } .plain.is-ready dt { font-size: var(--text-lg); } .plain.is-ready dd { font-size: var(--text-md); }
 }
+/* the sample's own VSS button sits in the corner under this note */
+@media (max-width: 40rem) { .is-ready .plain__list { bottom: 4.5rem; } }
+/* the smallest phones: everything in the top bar fits, with its Menu button whole */
+@media (max-width: 24rem) { .bar__in { gap: var(--space-xs); } .bar .wordmark { font-size: var(--text-sm); gap: 0.35rem; min-width: 0; } .bar__call { padding-inline: var(--space-xs); } .bar__menu summary { padding-inline: 0.75rem; } }

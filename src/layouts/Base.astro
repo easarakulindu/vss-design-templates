@@ -1,5 +1,6 @@
 ---
-const { title, description, fonts } = Astro.props;
+import files from '../data/fonts.json';
+const { title, description, fonts } = Astro.props; // fonts: the name of a set in tools/fonts.py
 ---
 <!doctype html>
 <html lang="en">
@@ -9,8 +10,8 @@ const { title, description, fonts } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={fonts} />
+    {files[fonts].map((f) => <link rel="preload" href={`/fonts/${f}`} as="font" type="font/woff2" crossorigin />)}
+    <link rel="stylesheet" href={`/fonts/${fonts}.css`} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

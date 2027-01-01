@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Brand from '../components/Brand.astro';
 import Motion from '../components/Motion.astro';
+import SiteFoot from '../components/SiteFoot.astro';
 import Else from '../components/Else.astro';
 import PremiumNote from '../components/PremiumNote.astro';
 import { site } from '../site.js';
@@ -9,7 +10,7 @@ import { motions } from '../data/showcase.js';
 import '../styles/home.css';
 import '../styles/motions.css';
 ---
-<Base title={`All animations by ${site.name}`} description="Watch every animation and tick the ones you want on your website." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap">
+<Base title={`All animations by ${site.name}`} description="Watch every animation and tick the ones you want on your website." fonts="vss">
   <header class="container nav"><Brand dark /><a href="/#motion">Back to the main site</a></header>
   <main id="main">
     <section class="all">
@@ -28,7 +29,7 @@ import '../styles/motions.css';
     </section>
   </main>
   <div class="tray"><div class="container tray__in"><p data-picks aria-live="polite">Nothing picked yet.</p><a class="btn" href="/#motion">Back with my choices</a></div></div>
-  <footer class="container foot"><p>{site.name}. Restaurant photo: Wilfredor, CC0. Jellyfish photo: <a href="https://commons.wikimedia.org/wiki/File:02-Meduses-Chrysaora_fuscescens-Nausicaa-07-2024-Luc-Viatour.jpg">Luc Viatour, CC BY-SA 3.0</a>.</p></footer>
+  <SiteFoot />
   <script>
     import '../scripts/picks';
     import '../scripts/motions';

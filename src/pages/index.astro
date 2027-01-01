@@ -9,10 +9,8 @@ import Picker from '../components/Picker.astro';
 import Mini from '../components/Mini.astro';
 import Scenes from '../components/Scenes.astro';
 import { site } from '../site.js';
-import { r as restaurant } from '../data/restaurant.js';
-import { e as institute } from '../data/institute.js';
-const photoCredits = [...restaurant.credits, institute.credits[2], ['Luc Viatour, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:02-Meduses-Chrysaora_fuscescens-Nausicaa-07-2024-Luc-Viatour.jpg']];
 import Motion from '../components/Motion.astro';
+import SiteFoot from '../components/SiteFoot.astro';
 import Crown from '../components/Crown.astro';
 import Else from '../components/Else.astro';
 import PremiumNote from '../components/PremiumNote.astro';
@@ -23,7 +21,7 @@ import '../styles/scenes.css';
 import '../styles/motions.css';
 import '../styles/home-phone.css';
 ---
-<Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&family=Newsreader:opsz,wght@6..72,400..600&family=Fredoka:wght@400..600&family=Archivo+Black&display=swap">
+<Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="home">
   <header class="nav--hero">
     <div class="container nav glass-head">
     <div class="nav__glass" aria-hidden="true"></div>
@@ -103,7 +101,7 @@ import '../styles/home-phone.css';
       </div>
     </section>
   </main>
-  <footer class="container foot"><p>{site.name}. Sample businesses shown here are made up.</p><p>Photos in the previews: {photoCredits.map(([who, url], i) => <>{i > 0 && '; '}<a href={url}>{who}</a></>)}. Photo of Sasun Nethsilu: Thamod Rodrigo, Behance.lk.</p></footer>
+  <SiteFoot />
   <script>
     import '../scripts/picks';
     import '../scripts/motions';

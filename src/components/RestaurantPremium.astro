@@ -10,14 +10,10 @@ const { page = '' } = Astro.props;
 const root = '/restaurant-premium';
 const home = page === '';
 const label = PAGES.find(([p]) => p === page)[1];
-const fonts = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Franklin:wght@400;500;600&display=swap';
+const fonts = 'restaurant-premium';
 const price = Object.fromEntries(r.menu.map(([n, , p]) => [n, p]));
 const plates = [['Clay oven flatbread', 'flatbread'], ['Seafood pan rice', 'paella'], ['Oak-fired pizza', 'pizza'], ['Poached pear', 'pear']];
 const booking = [['day', 'Which day?', ['Tonight', 'Friday', 'Saturday']], ['guests', 'How many?', ['2', '4', '6']], ['time', 'What time?', ['18:00', '19:30', '21:00']]];
-const credits = [...r.credits,
-  ['Lombroso, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Pizza_Margherita_().JPG'],
-  ['Shisma, CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Flatbread_on_counter_2.jpg'],
-  ['Véronique Pagnier, public domain', 'https://commons.wikimedia.org/wiki/File:Poire_au_vin.JPG']];
 ---
 <Base title={`${label}: ${r.name} (premium demo)`} description={r.line} fonts={fonts}>
   <div class="res-pro">
@@ -104,7 +100,7 @@ const credits = [...r.credits,
 
       {page === 'contact' && <section><div class="container"><Visit b={r} /><p role="status" data-status></p></div></section>}
     </main>
-    <DemoFoot name={r.name} credits={credits} />
+    <DemoFoot name={r.name} />
   </div>
   <script>
     import '../scripts/demo';
