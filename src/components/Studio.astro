@@ -1,19 +1,26 @@
 ---
 // What a visitor needs to hear before trusting a studio: how it runs, what follows, who does it.
-// Teammates stay unnamed until they have agreed.
+// Add a teammate once they have agreed. Without a photo in public/team the tile shows their initials.
 const steps = [
-  ['Pick', 'Tick what you like on this page and send it on WhatsApp or email.'],
-  ['Design', 'We design your pages. You get 3 revisions, each one combined list of changes.'],
-  ['Build', 'Standard takes about 2 weeks, premium 3 to 4 weeks, counted from when we have your text and photos.'],
+  ['Pick', 'Tick what you like on this page and send it to us on WhatsApp or email. Not sure yet? Tell us about your business instead.'],
+  ['Quote', 'We reply with the exact price and what is included. Your project starts once you pay a 30% advance.'],
+  ['Collect', 'You send your text and photos. Missing some? Tell us and we will help. The clock starts when we have them.'],
+  ['Design', 'We design your pages and show them to you. You get 3 revisions, each one a combined list of changes.'],
+  ['Build', 'Standard takes about 2 weeks and premium 3 to 4 weeks.'],
+  ['Launch', 'You check everything, pay the rest, and we put it online.'],
   ['Support', 'Free support for 3 months with standard and 6 months with premium.'],
 ];
-const others = ['Full-stack developer', 'Full-stack and mobile developer', 'Business analyst and junior developer', 'Network specialist, on network projects'];
+const mates = [
+  { name: 'Sisuru Disnaka', role: 'Software developer', does: 'Backend, mobile, AI and DevOps', photo: 'sisuru' },
+  { name: 'Sasun Nethsilu', role: 'Full-stack engineer', photo: 'sasun' },
+  { name: 'Rivindu Rathnayaka', role: 'Business analyst and marketer', photo: 'rivindu' },
+];
 ---
 <section id="how" class="light">
   <div class="container">
     <h2>How your project runs</h2>
     <ol class="steps">{steps.map(([n, d]) => <li><h3>{n}</h3><p>{d}</p></li>)}</ol>
-    <p class="promise">Free support covers bug fixes and up to 2 small changes a month, such as new text or photos. New pages and features cost extra.</p>
+    <p class="promise">Free support covers bug fixes and up to 2 small changes a month, such as new text or photos. New pages and features cost extra. Hosting and your domain name are paid by you, and are not part of the price or the free support.</p>
   </div>
 </section>
 <section id="team">
@@ -24,7 +31,12 @@ const others = ['Full-stack developer', 'Full-stack and mobile developer', 'Busi
         <img src="/team/easara.webp" alt="Easara Kulindu" width="640" height="640" loading="lazy" />
         <div><h3>Easara Kulindu</h3><p>Founder and CEO</p><p>Full-stack and AI/ML developer</p></div>
       </li>
-      {others.map((role) => <li class="team__open"><span aria-hidden="true"></span><h3>Teammate</h3><p>{role}</p></li>)}
+      {mates.map(({ name, role, does, photo }) => (
+        <li class="team__mate">
+          {photo ? <img src={`/team/${photo}.webp`} alt={name} width="640" height="640" loading="lazy" /> : <span aria-hidden="true">{name.split(' ').map((w) => w[0]).join('')}</span>}
+          <div><h3>{name}</h3><p>{role}</p>{does && <p>{does}</p>}</div>
+        </li>
+      ))}
     </ul>
   </div>
 </section>

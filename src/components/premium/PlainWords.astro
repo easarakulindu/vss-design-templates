@@ -1,0 +1,41 @@
+---
+// A policy page you can press: each marked phrase is explained in everyday words beside it.
+const words = [
+  ['loss', 'Covered', 'Sudden things nobody planned, like a burst pipe or a tree through the roof.'],
+  ['excess', 'You pay this part', 'If a repair costs Rs 50,000 and your excess is Rs 5,000, the insurer pays Rs 45,000.'],
+  ['empty', 'Watch out', 'Going away for more than a month? Tell us first, or your cover could stop.'],
+  ['wear', 'Not covered', 'Things that simply grow old, like fading paint or a tired roof.'],
+  ['notice', 'Do this', 'Call us the same day if you can. Waiting can weaken your claim.'],
+];
+---
+<section class="plain"><div class="container plain__in">
+  <div class="plain__say">
+    <h2>We read the small print with you</h2>
+    <p class="lead">Press a marked phrase to see what it really means.</p>
+    <dl class="plain__list" aria-live="polite">{words.map(([k, t, d]) => <div data-word={k}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </div>
+  <article class="policy" aria-label="Sample policy page">
+    <h3>Section 3. Buildings</h3>
+    <p>3.1 The Insurer shall indemnify the Insured against <span class="clause" role="button" tabindex="0" data-clause="loss">accidental loss of or damage to the Buildings</span>, less the <span class="clause" role="button" tabindex="0" data-clause="excess">Excess stated in the Schedule</span>.</p>
+    <p>3.2 Cover shall be suspended where the Buildings are <span class="clause" role="button" tabindex="0" data-clause="empty">unoccupied for more than 30 consecutive days</span> without prior written agreement.</p>
+    <p>3.3 No liability shall attach in respect of <span class="clause" role="button" tabindex="0" data-clause="wear">wear, tear or gradual deterioration</span>.</p>
+    <p>3.4 The Insured shall give <span class="clause" role="button" tabindex="0" data-clause="notice">notice of any occurrence as soon as reasonably practicable</span>.</p>
+    <small>Sample wording for this demo</small>
+  </article>
+</div></section>
+<script>
+  // Without script every explanation is simply listed.
+  const box = document.querySelector<HTMLElement>('.plain')!;
+  const clauses = [...box.querySelectorAll<HTMLElement>('[data-clause]')];
+  const show = (key: string) => {
+    clauses.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.clause === key)));
+    box.querySelectorAll<HTMLElement>('[data-word]').forEach((d) => (d.hidden = d.dataset.word !== key));
+  };
+  // Spans, not buttons: a button cannot wrap over two lines of a sentence.
+  clauses.forEach((b) => {
+    b.addEventListener('click', () => show(b.dataset.clause!));
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(b.dataset.clause!); } });
+  });
+  box.classList.add('is-ready');
+  show('excess');
+</script>

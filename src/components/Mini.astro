@@ -1,0 +1,17 @@
+---
+// A small sample site. Its pieces never change; only data-layout does.
+import { r } from '../data/restaurant.js';
+const cards = [['paella', 'Seafood pan rice', 1], ['curry', 'Prawn curry', 2], ['room', 'The dining room', 3]];
+---
+<div class="mini" aria-hidden="true">
+  <div class="site" data-layout="split">
+    <div class="p p-pic"><img src="/photos/oven.jpg" alt="" width="1200" height="800" loading="lazy" /></div>
+    <div class="p p-nav"><b>{r.name}</b><span><i>Menu</i><i>Visit</i><i>Book</i></span></div>
+    <div class="p p-copy"><div>
+      <strong>Dinner from{' '}<br />a wood fire</strong>
+      <p class="p-line">{r.line}</p>
+      <em>Book a table</em>
+    </div></div>
+    {cards.map(([photo, name, i]) => <div class={`p p-card p-card${i}`}><div><img src={`/photos/${photo}.jpg`} alt="" width="600" height="400" loading="lazy" /><small>{name}</small></div></div>)}
+  </div>
+</div>

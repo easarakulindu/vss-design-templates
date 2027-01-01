@@ -1,0 +1,17 @@
+---
+// One animation: its moving preview, name, tick box and replay button.
+import Crown from './Crown.astro';
+import Want from './Want.astro';
+const { m: [k, n, d, premium] } = Astro.props;
+const house = ['M8 90H152', 'M34 90V48L80 14L126 48V90', 'M68 90V62H92V90', 'M46 56H60V70H46Z', 'M100 56H114V70H100Z'];
+---
+<div class="motion__view">
+  <div class={`stage stage--${k}`} aria-hidden="true">
+    {k === 'draw' ? <svg viewBox="0 0 160 100">{house.map((p) => <path d={p} pathLength="1" />)}</svg> : <><b></b><b></b><b></b></>}
+  </div>
+  {premium && <span class="badge"><Crown /> Premium</span>}
+</div>
+<div class="motion__info">
+  <h3>{n}</h3><p>{d}</p>
+  <div class="row"><Want item={`${n} animation${premium ? ' (premium)' : ''}`} /><button type="button" class="replay">Replay<span class="visually-hidden">: {n}</span></button></div>
+</div>

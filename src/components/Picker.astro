@@ -1,0 +1,38 @@
+---
+// One sample site in the middle, a carousel of choices under it. Choosing changes the site.
+import Want from './Want.astro';
+import Crown from './Crown.astro';
+const { id, kind, title, lead, items, noun, class: cls } = Astro.props;
+---
+<section id={id} class:list={['picker', cls]} data-picker={kind}>
+  <div class="container">
+    <div class="picker__head"><h2>{title}</h2><p class="lead">{lead}</p></div>
+    <div class="picker__stage"><slot />
+      {items.map(([k, n, , kinds]) => kinds && (
+        <div class="kinds" data-kinds={k} role="group" aria-label={`Kinds of ${n.toLowerCase()}`} hidden>
+          {kinds.map(([kind, label, premium], i) => <button type="button" data-set-kind={kind} data-words={`${label.toLowerCase()}${premium ? ', premium' : ''}`} aria-pressed={String(i === 0)}>{premium && <Crown />}{label}{premium && <span class="visually-hidden">, premium</span>}</button>)}
+        </div>
+      ))}
+    </div>
+    <div class="picker__bar">
+      <ul class="picker__info">
+        {items.map(([k, n, d]) => <li><div><h3>{n}</h3><p>{d}</p></div><Want item={`${n} ${noun}`} /></li>)}
+      </ul>
+      <div class="picker__tools">
+        <button type="button" data-step="-1" aria-label={`Previous ${noun}`}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button type="button" data-hold aria-pressed="false">Pause</button>
+        <button type="button" data-step="1" aria-label={`Next ${noun}`}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </div>
+    <div class="dock" role="group" aria-label={title}>
+      {items.map(([k, n]) => (
+        <button type="button" class="dock__item" data-key={k} aria-pressed="false">
+          {kind === 'layout'
+            ? <span class="wire site" data-layout={k} aria-hidden="true"><i class="p-pic"></i><i class="p-nav"></i><i class="p-copy"></i><i class="p-card1"></i><i class="p-card2"></i><i class="p-card3"></i></span>
+            : <span class="swatch" data-look={k} aria-hidden="true"><b>Aa</b><em></em></span>}
+          <span class="dock__name">{n}</span><span class="dock__bar"></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

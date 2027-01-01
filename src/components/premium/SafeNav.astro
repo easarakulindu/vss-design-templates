@@ -1,0 +1,11 @@
+---
+// A solid bar: the name, the pages, and the claims line always in view.
+const { name, root, pages, page, phone } = Astro.props;
+const links = pages.slice(1);
+---
+<header class="bar"><div class="container bar__in">
+  <a class="wordmark" href={root}><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2 29 12v17H3V12z" fill="var(--color-navy)" /><path d="M12 17h8v12h-8z" fill="var(--color-accent)" /></svg>{name}</a>
+  <nav class="bar__links" aria-label="Main"><ul>{links.map(([p, n]) => <li><a href={`${root}/${p}`} aria-current={p === page ? 'page' : undefined}>{n}</a></li>)}</ul></nav>
+  <a class="bar__call" href={`${root}/claims`}><small>Claims line</small><span>{phone}</span></a>
+  <details class="bar__menu"><summary>Menu</summary><nav aria-label="Main, small screens"><ul>{links.map(([p, n]) => <li><a href={`${root}/${p}`} aria-current={p === page ? 'page' : undefined}>{n}</a></li>)}</ul></nav></details>
+</div></header>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Brand from '../components/Brand.astro';
+import Motion from '../components/Motion.astro';
+import PremiumNote from '../components/PremiumNote.astro';
+import { site } from '../site.js';
+import { motions } from '../data/showcase.js';
+import '../styles/home.css';
+import '../styles/motions.css';
+---
+<Base title={`All animations by ${site.name}`} description="Watch every animation and tick the ones you want on your website." fonts="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap">
+  <header class="container nav"><Brand dark /><a href="/#motion">Back to the main site</a></header>
+  <main id="main">
+    <section class="all">
+      <div class="container">
+        <h1>All animations</h1>
+        <p class="lead">Tick the ones you like. We keep your choices when you go back.</p>
+        <PremiumNote />
+        <div class="sift" role="group" aria-label="Show">
+          <button type="button" data-sift="all" aria-pressed="true">All {motions.length}</button>
+          <button type="button" data-sift="any" aria-pressed="false">For any site</button>
+          <button type="button" data-sift="premium" aria-pressed="false">Premium</button>
+        </div>
+        <ul class="grid grid--three">{motions.map((m) => <li data-tier={m[3] ?? 'any'}><Motion m={m} /></li>)}</ul>
+      </div>
+    </section>
+  </main>
+  <div class="tray"><div class="container tray__in"><p data-picks aria-live="polite">Nothing picked yet.</p><a class="btn" href="/#motion">Back with my choices</a></div></div>
+  <footer class="container foot"><p>{site.name}. Restaurant photo: Wilfredor, CC0. Jellyfish photo: <a href="https://commons.wikimedia.org/wiki/File:02-Meduses-Chrysaora_fuscescens-Nausicaa-07-2024-Luc-Viatour.jpg">Luc Viatour, CC BY-SA 3.0</a>.</p></footer>
+  <script>
+    import '../scripts/picks';
+    import '../scripts/motions';
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-sift]')];
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-tier]').forEach((li) => (li.hidden = b.dataset.sift !== 'all' && li.dataset.tier !== b.dataset.sift));
+    }));
+  </script>
+</Base>

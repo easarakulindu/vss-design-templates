@@ -4,7 +4,7 @@ import Price from './Price.astro';
 import Want from './Want.astro';
 import { samples } from '../data/showcase.js';
 const n = samples.length;
-const shot = (s) => `/shots/${s.slug}.jpg?v=4`;
+const shot = (s) => `/shots/${s.slug}.jpg?v=6`;
 const tiers = ['standard', 'premium'];
 const tier = (s) => (s.slug.endsWith('-premium') ? 'premium' : 'standard');
 // place of a sample among the others of its tier, for the first paint of the ring
@@ -27,7 +27,7 @@ const place = samples.map((s, i) => samples.slice(0, i).filter((o) => tier(o) ==
           <li class:list={['slide', { 'is-active': i === 0, 'is-under': i === 1 }]} data-of={tier(s)} aria-label={s.name}>
             <figure class="slide__shot">
               {s.slug
-                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><img class="cover" src={shot(s)} alt="" width="1440" height="900" /></a>
+                ? <a href={`/${s.slug}`} tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 40rem)" srcset={`/shots/${s.slug}-phone.webp`} /><img class="cover" src={shot(s)} alt="" width="1440" height="900" /></picture></a>
                 : <span class="slide__soon">{s.name}<small>Coming soon</small></span>}
               <button type="button" class="peek" data-go={i} aria-label={`Bring ${s.name} to the front`}><span>{tier(s) === 'premium' ? 'Premium' : 'Standard'}</span></button>
             </figure>

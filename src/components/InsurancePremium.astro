@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import DemoFoot from './DemoFoot.astro';
 import Visit from './Visit.astro';
-import Dock from './premium/Dock.tsx';
+import SafeNav from './premium/SafeNav.astro';
+import PlainWords from './premium/PlainWords.astro';
 import Protect from './premium/Protect.tsx';
 import Quote from './premium/Quote.tsx';
 import ClaimStory from './premium/ClaimStory.astro';
@@ -15,56 +16,58 @@ const { page = '' } = Astro.props;
 const root = '/insurance-premium';
 const home = page === '';
 const label = PAGES.find(([p]) => p === page)[1];
-const fonts = 'https://fonts.googleapis.com/css2?family=Newsreader:wght@500&family=Figtree:wght@400;500;600&display=swap';
+const fonts = 'https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap';
 const kinds = b.services.map(([n]) => n);
-const credits = [...b.credits,
-  ['BrendelSignature, CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Suburban_tract_house.JPG'],
-  ['Alexander Migl, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_IMG_4023.jpg'],
-  ['Sandrine Z, CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Belber_Striped_Suitcase.jpg']];
+const pics = { Home: 'home', Motor: 'car', Travel: 'travel' };
+const icon = {
+  Health: 'M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.400-7.500 10-7.500 10z',
+  Life: 'M12 3v3M4 13a8 8 0 0 1 16 0zM12 13v6a2 2 0 0 0 4 0',
+  Business: 'M4 20V9l8-5 8 5v11zM9 20v-6h6v6',
+};
+const trust = [['Independent', 'We work for you, not for an insurer.'], ['Licensed', 'Registration no. 00000'], ['One named person', 'From first quote to last claim.'], ['Claims line', b.phone]];
 ---
 <Base title={`${label}: ${b.name} (premium demo)`} description={b.line} fonts={fonts}>
   <div class="ins-pro">
-    <Dock client:load name={b.name} root={root} pages={PAGES} page={page} dark=".story-claim, .ins-pro .foot, .bento li:first-child, .bento li:last-child" />
+    <SafeNav name={b.name} root={root} pages={PAGES} page={page} phone={b.phone} />
     <main id="main">
       {home && (
         <>
-          <div class="container hero">
-            <h1>{b.headline}</h1>
-            <p class="lead">{b.line}</p>
-            <Protect client:load />
-            <p class="actions"><a class="btn" href="#quote">Get a quote</a></p>
-          </div>
-          <section class="proof" aria-label="Why trust us"><div class="container">
-            <dl class="proof__list">
-              {[['Registration no.', 'Your regulator number'], ['In business since', 'Your start year'], ['Insurers we compare', 'Your partner insurers'], ['Our team', 'Your names and faces']].map(([k, v]) => <div><dt>{k}</dt><dd class="slot">{v}</dd></div>)}
-            </dl>
-          </div></section>
+          <Protect client:load headline={b.headline} line={b.line} />
+          <section class="trust" aria-label="Why trust us"><div class="container"><dl>
+            {trust.map(([k, v], i) => <div style={`--i:${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl></div></section>
+          <PlainWords />
           <ClaimStory steps={b.claim} title="When you need to claim" />
           <section><div class="container handler">
-            <figure class="person" data-rise>
-              <div class="slot person__photo">Photo of your claims person</div>
-              <figcaption><strong class="slot">Their name</strong><span class="slot">Their direct number</span></figcaption>
-            </figure>
             <div data-rise>
               <h2>One person handles your claim</h2>
               <p class="lead">You get a name and a number, so you never have to explain it twice.</p>
-              <h3>What happens next</h3>
               <ol class="next">
-                <li>We reply within <span class="slot">your reply time</span>.</li>
-                <li>We speak <span class="slot">your languages</span>, by call or WhatsApp.</li>
-                <li>We tell you when anything changes.</li>
+                <li><strong>We listen first.</strong> Tell us once, by call or WhatsApp.</li>
+                <li><strong>We do the forms.</strong> You check them and sign.</li>
+                <li><strong>We chase the insurer.</strong> You hear from us when anything changes.</li>
               </ol>
-              <details class="term"><summary>What is an excess?</summary><p>The part of a claim you pay yourself. If a repair costs Rs 50,000 and your excess is Rs 5,000, the insurer pays Rs 45,000 when the claim is approved.</p></details>
-              <p class="review slot">A real client's review goes here, once you have one.</p>
             </div>
+            <aside class="idcard" aria-label="Sample contact card" data-rise>
+              <span>{b.name}</span>
+              <p>Your claims handler<strong>Their name and face</strong></p>
+              <dl><div><dt>Direct line</dt><dd>{b.phone}</dd></div><div><dt>Languages</dt><dd>The ones you speak</dd></div></dl>
+            </aside>
           </div></section>
-          <section><div class="container">
-            <h2>What we arrange</h2>
-            <ul class="bento">{b.services.map(([n, d]) => <li data-rise><a href={`${root}/services#${n.toLowerCase()}`}><h3>{n}</h3><p>{d}</p></a></li>)}</ul>
+          <section class="mist"><div class="container">
+            <h2 data-rise>What we arrange</h2>
+            <ul class="covers">{[['Home', 'home'], ['Motor', 'car'], ['Travel', 'travel'], ['Health'], ['Life'], ['Business']].map(([n, pic]) => (
+              <li data-rise><a class:list={{ 'has-pic': pic }} href={`${root}/services#${n.toLowerCase()}`}>
+                {pic ? <img src={`/photos/ins-${pic}.webp`} alt="" width="2400" height="1400" loading="lazy" /> : <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon[n]} /></svg>}
+                <div><h3>{n}</h3><p>{b.services.find(([x]) => x === n)[1]}</p></div>
+              </a></li>))}</ul>
           </div></section>
-          <section id="quote"><div class="container quote-wrap">
-            <h2>Get a quote</h2>
-            <p class="lead">Three short steps. We reply with options side by side.</p>
+          <section id="quote"><div class="container ask">
+            <div>
+              <h2>Get a quote</h2>
+              <p class="lead">Three short steps. We reply with options side by side.</p>
+              <ul class="promises"><li>We never ask for bank details here.</li><li>Your number is only used for this request.</li><li>We show what each option leaves out.</li></ul>
+            </div>
             <Quote client:visible kinds={kinds} />
           </div></section>
         </>
@@ -75,7 +78,8 @@ const credits = [...b.credits,
       {page === 'services' && (
         <section><div class="container deck">
           {b.services.map(([n, d], i) => (
-            <article id={n.toLowerCase()} style={`--i:${i}`}>
+            <article id={n.toLowerCase()} style={`--i:${i}`} class:list={{ 'has-pic': pics[n] }}>
+              {pics[n] && <img src={`/photos/ins-${pics[n]}.webp`} alt="" width="2400" height="1400" loading="lazy" />}
               <h2>{n}</h2><p class="lead">{d}</p><p><a href={`${root}/contact`}>Ask about {n.toLowerCase()} cover</a></p>
             </article>
           ))}
@@ -86,9 +90,9 @@ const credits = [...b.credits,
         <>
           <div class="container statement"><h1>We work for you, not for one insurer.</h1></div>
           <section><div class="container collage">
-            <figure class="collage__a" data-rise><img class="cover" src="/photos/ins-home.jpg" alt="A low timber house behind tall wildflowers" /></figure>
+            <figure class="collage__a" data-rise><img class="cover" src="/photos/ins-home.webp" alt="A family house at dusk with every window lit" /></figure>
             <p class="lead" data-rise>{b.about}</p>
-            <figure class="collage__b" data-rise><img class="cover" src="/photos/ins-street.jpg" alt="A brick building with shops on a sunny street" /></figure>
+            <figure class="collage__b" data-rise><img class="cover" src="/photos/ins-travel.webp" alt="A packed suitcase beside a front door" /></figure>
           </div></section>
         </>
       )}
@@ -101,12 +105,10 @@ const credits = [...b.credits,
       )}
 
       {page === 'gallery' && (
-        <section><div class="container fan">
-          <figure data-rise><img class="cover" src="/photos/ins-street.jpg" alt="A brick building with shops on a sunny street" /></figure>
-          <div data-rise>Your team photo goes here</div>
-          <figure data-rise><img class="cover" src="/photos/ins-house.jpg" alt="A brick family house with a front garden" /></figure>
-          <div data-rise>Your certificate goes here</div>
-          <figure data-rise><img class="cover" src="/photos/ins-home.jpg" alt="A low timber house behind tall wildflowers" /></figure>
+        <section><div class="container shots">
+          {[['home', 'A family house at dusk with every window lit', 'The home you come back to'], ['car', 'A covered car under a lit carport', 'The car that gets you there'], ['travel', 'A packed suitcase beside a front door', 'The trip you have planned']].map(([k, alt, text]) => (
+            <figure data-rise><img class="cover" src={`/photos/ins-${k}.webp`} alt={alt} width="2400" height="1400" /><figcaption>{text}</figcaption></figure>
+          ))}
         </div></section>
       )}
 
@@ -117,7 +119,7 @@ const credits = [...b.credits,
         </div></section>
       )}
     </main>
-    <DemoFoot name={b.name} credits={credits} />
+    <DemoFoot name={b.name} credits={[]} />
   </div>
   <script>
     import '../scripts/demo';
