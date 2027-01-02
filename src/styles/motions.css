@@ -20,7 +20,8 @@
 @keyframes glide { 0% { transform: translate(-24cqi, 7cqi); } 30% { transform: translate(-10cqi, -8cqi); } 65% { transform: translate(4cqi, 8cqi); } }
 
 /* without scripts the wall is a plain row to swipe */
-.wall { --w: min(76vw, 40rem); margin-top: var(--space-xl); overflow-x: auto; }
+/* positioned, so the hidden labels inside scroll with it instead of stretching the page */
+.wall { position: relative; --w: min(76vw, 40rem); margin-top: var(--space-xl); overflow-x: auto; }
 .wall ul { display: flex; gap: var(--space-md); margin: 0; padding: 0 var(--gutter); list-style: none; } .wall li { flex: 0 0 var(--w); }
 /* the round wall: every card faces the visitor, who stands in the middle */
 .wall.is-round { --w: clamp(17.5rem, min(36vw, 54svh), 42rem); --r: calc(var(--w) * 2); --bow: calc(var(--w) * 0.11); overflow: clip; perspective: calc(var(--w) * 2.4); perspective-origin: 50% calc(var(--bow) + var(--w) * 0.3125); touch-action: pan-y; cursor: grab; user-select: none; }

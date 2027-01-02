@@ -31,13 +31,13 @@
   .thumb { position: relative; left: auto; top: auto; width: auto; translate: none; scale: none; rotate: none; }
   .thumbs__pause { position: static; translate: none; grid-column: 1 / -1; justify-self: center; }
 
-  /* previews: description, then every control on one line within reach of a thumb */
+  /* previews: description, then the tick box and the buttons within reach of a thumb */
   .picker__head .lead { font-size: var(--text-md); }
-  .picker__bar { position: relative; gap: var(--space-sm); } .picker__info { flex: 1 1 100%; }
-  .picker__info li > div { min-height: 4.75rem; }
-  .picker__info .want { padding-right: var(--space-sm); font-weight: 500; }
-  .picker__tools { position: absolute; right: 0; bottom: 0; } .picker__tools [data-hold] { min-width: 4.5rem; }
-
+  .picker__bar { gap: var(--space-xs) var(--space-md); } .picker__info, .picker__info li:not([hidden]) { display: contents; }
+  .picker__info li > div { flex: 1 1 100%; min-height: 4.75rem; }
+  .picker__info .want { flex: none; font-weight: 500; }
+  /* the buttons fill what is left of the line, or take their own line when there is no room */
+  .picker__bar .picker__tools { flex: 1 1 auto; } .picker__bar [data-hold] { flex: 1; min-width: 4.5rem; }
 
   /* people in short rows, add-ons with their tick box beside them */
   .team { gap: 0; } .team .team__lead { gap: var(--space-md); padding-bottom: var(--space-lg); } .team__lead img { width: 7rem; } .team__lead > div { flex: 1; min-width: 0; } .team__lead h3 { font-size: 1.75rem; }

@@ -22,7 +22,8 @@ import '../styles/motions.css';
 import '../styles/home-phone.css';
 ---
 <Base title={`Website designs by ${site.name}`} description="Browse website designs and choose the one that feels like you." fonts="home">
-  <header class="nav--hero">
+  <!-- Starts hidden, so the menu never shows and then vanishes while the page is loading. -->
+  <header class="nav--hero is-away">
     <div class="container nav glass-head">
     <div class="nav__glass" aria-hidden="true"></div>
     <Brand dark />
@@ -30,6 +31,23 @@ import '../styles/home-phone.css';
     <nav id="menu" aria-label="Main"><ul><li><a href="#samples">Samples</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#looks">Aesthetics</a></li><li><a href="#motion">Animations</a></li><li><a href="#how">How it works</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ul></nav>
     </div>
   </header>
+  <noscript><style is:inline>.nav--hero.is-away { transform: none; visibility: visible; }</style></noscript>
+  <script is:inline>
+    {
+      // The menu stays out of the way until the visitor starts scrolling.
+      const head = document.querySelector('.nav--hero');
+      const peek = () => head.classList.toggle('is-away', scrollY < 40);
+      addEventListener('scroll', peek, { passive: true });
+      peek();
+      // On small screens the links sit in a panel behind a Menu button.
+      const menu = head.querySelector('.nav__menu');
+      const open = (on) => { head.classList.toggle('is-open', on); menu.setAttribute('aria-expanded', String(on)); menu.textContent = on ? 'Close' : 'Menu'; };
+      head.classList.add('has-menu');
+      menu.addEventListener('click', () => open(!head.classList.contains('is-open')));
+      document.addEventListener('click', (e) => { if (!e.target.closest('.nav--hero') || e.target.closest('#menu a')) open(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('is-open')) { open(false); menu.focus(); } });
+    }
+  </script>
   <main id="main">
     <Hero />
     <Carousel />
@@ -107,18 +125,6 @@ import '../styles/home-phone.css';
     import '../scripts/motions';
     import '../scripts/wall';
     import '../scripts/arrive';
-    // The menu stays out of the way until the visitor starts scrolling.
-    const head = document.querySelector('.nav--hero')!;
-    const peek = () => head.classList.toggle('is-away', scrollY < 40);
-    addEventListener('scroll', peek, { passive: true });
-    peek();
-    // On small screens the links sit in a panel behind a Menu button.
-    const menu = head.querySelector<HTMLButtonElement>('.nav__menu')!;
-    const open = (on: boolean) => { head.classList.toggle('is-open', on); menu.setAttribute('aria-expanded', String(on)); menu.textContent = on ? 'Close' : 'Menu'; };
-    head.classList.add('has-menu');
-    menu.addEventListener('click', () => open(!head.classList.contains('is-open')));
-    document.addEventListener('click', (e) => { const t = e.target as Element; if (!t.closest('.nav--hero') || t.closest('#menu a')) open(false); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.classList.contains('is-open')) { open(false); menu.focus(); } });
     import '../scripts/glass-scene';
     import '../scripts/picker';
     import '../scripts/offer';

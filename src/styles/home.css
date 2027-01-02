@@ -18,7 +18,7 @@
   --radius-pill: 999px; --radius-card: 1.25rem;
 }
 /* the white third */
-.light {
+.light { color-scheme: light;
   --color-paper: oklch(99.5% 0.002 260); --color-paper-2: oklch(96% 0.008 260); --color-paper-3: oklch(91% 0.014 260);
   --color-ink: oklch(23% 0.07 262); --color-muted: oklch(45% 0.05 262); --color-rule: oklch(87% 0.02 262); --color-focus: oklch(45% 0.15 262);
   background: var(--color-paper); color: var(--color-ink);
